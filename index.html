@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy — Modern Lifestyle & Tech Store</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="manifest" href="./package-lock.json">
+    <link rel="manifest" href="./package.json">
+    <link rel="apsi.yaml" href="./apis.yaml" class="yaml">
+    <link rel="shortcut icon" href="./canvas.png" type="image/x-icon">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           THEME DESIGN TOKENS (LIGHT & DARK MODE)
+           ========================================================================== */
+        :root, [data-theme="light"] {
+            --bg-main: #eef2ef;
+            --bg-surface: #ffffff;
+            --bg-elevated: #f6f8f7;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --text-primary: #111613;
+            --text-secondary: #58635d;
+            --text-muted: #838f88;
+            --border-color: rgba(17, 22, 19, 0.08);
+            --border-strong: rgba(17, 22, 19, 0.16);
+            --accent-primary: #c8f35a;
+            --accent-primary-hover: #b8e842;
+            --accent-on-primary: #111613;
+            --accent-secondary: #141916;
+            --accent-warm: #9c7458;
+            --shadow-sm: 0 4px 20px rgba(17, 22, 19, 0.04);
+            --shadow-md: 0 12px 32px rgba(17, 22, 19, 0.08);
+            --shadow-lg: 0 24px 48px rgba(17, 22, 19, 0.12);
+            --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f1f6f3 55%, #e6efe9 100%);
+            --badge-bg: #eef3f0;
+            --input-bg: #f5f7f6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0d0b0a;
+            --bg-surface: #171311;
+            --bg-elevated: #211b18;
+            --bg-glass: rgba(23, 19, 17, 0.85);
+            --text-primary: #f7f3ef;
+            --text-secondary: #bfb5ad;
+            --text-muted: #8a7f77;
+            --border-color: rgba(247, 243, 239, 0.09);
+            --border-strong: rgba(247, 243, 239, 0.18);
+            --accent-primary: #c8f35a;
+            --accent-primary-hover: #d4f878;
+            --accent-on-primary: #0d0b0a;
+            --accent-secondary: #9c7458;
+            --accent-warm: #b5896b;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.55);
+            --hero-gradient: linear-gradient(135deg, #1b1614 0%, #15110f 55%, #231b17 100%);
+            --badge-bg: #261f1b;
+            --input-bg: #1e1916;
+        }
+
+        /* ==========================================================================
+           GLOBAL BASE & MICRO-INTERACTIONS
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Surface & Bento Cards */
+        .se-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 26px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.35s ease,
+                        border-color 0.35s ease;
+        }
+
+        .se-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
+        }
+
+        /* Glassmorphic Header */
+        .se-navbar {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        /* Custom Buttons */
+        .btn-lime {
+            background-color: var(--accent-primary);
+            color: var(--accent-on-primary);
+            font-weight: 700;
+            border: none;
+            border-radius: 999px;
+            padding: 0.65rem 1.4rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-lime:hover {
+            background-color: var(--accent-primary-hover);
+            color: var(--accent-on-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(200, 243, 90, 0.32);
+        }
+        .btn-lime:active {
+            transform: scale(0.97);
+        }
+
+        .btn-dark-pill {
+            background-color: var(--text-primary);
+            color: var(--bg-surface);
+            font-weight: 600;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 0.6rem 1.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+        }
+        .btn-dark-pill:hover {
+            opacity: 0.9;
+            color: var(--bg-surface);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost-pill {
+            background-color: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            font-weight: 600;
+            padding: 0.55rem 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.22s ease;
+        }
+        .btn-ghost-pill:hover, .btn-ghost-pill.active {
+            background-color: var(--text-primary);
+            color: var(--bg-surface);
+            border-color: var(--text-primary);
+        }
+
+        .icon-circle-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.22s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .icon-circle-btn:hover {
+            background-color: var(--accent-primary);
+            color: var(--accent-on-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Inputs */
+        .se-input {
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.72rem 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.35s ease;
+        }
+        .se-input:focus {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--accent-warm);
+            box-shadow: 0 0 0 3px rgba(156, 116, 88, 0.18);
+            outline: none;
+        }
+        .se-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.2deg); }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+
+        .animate-float {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        .view-enter {
+            animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .stagger-card {
+            opacity: 0;
+            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Hero Bento Showcase */
+        .bento-hero-box {
+            background: var(--hero-gradient);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.35;
+            pointer-events: none;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Color Swatches */
+        .color-swatch-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid var(--bg-surface);
+            box-shadow: 0 0 0 1px var(--border-strong);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .color-swatch-btn:hover, .color-swatch-btn.active {
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px var(--text-primary);
+        }
+
+        /* Product Image Container */
+        .product-img-wrap {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background-color: var(--bg-elevated);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .se-card-hover:hover .product-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        /* Auth Luxury Split-Screen (Inspired by Pin 2 & 3) */
+        .auth-wrapper {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .auth-split-card {
+            background-color: #16110e;
+            color: #f7f3ef;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 1040px;
+            width: 100%;
+        }
+        .auth-visual-pane {
+            background: linear-gradient(155deg, #9c7458 0%, #6b4b35 55%, #3d281b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-dark-input {
+            background-color: #1f1916;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f7f3ef;
+            border-radius: 14px;
+            padding: 0.78rem 1rem;
+        }
+        .auth-dark-input:focus {
+            background-color: #261f1b;
+            border-color: #c59b7e;
+            color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(197, 155, 126, 0.22);
+            outline: none;
+        }
+        .btn-bronze {
+            background: linear-gradient(135deg, #a87f62 0%, #866046 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            padding: 0.85rem 1.5rem;
+            transition: all 0.25s ease;
+        }
+        .btn-bronze:hover {
+            filter: brightness(1.08);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(156, 116, 88, 0.35);
+        }
+
+        /* Order Tracking Stepper */
+        .order-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin: 1.25rem 0 0.5rem;
+        }
+        .order-stepper::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 8%;
+            right: 8%;
+            height: 3px;
+            background-color: var(--border-strong);
+            z-index: 1;
+        }
+        .step-node {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            width: 25%;
+            text-align: center;
+        }
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--bg-elevated);
+            border: 2px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        .step-node.completed .step-dot {
+            background-color: #198754;
+            border-color: #198754;
+            color: #ffffff;
+        }
+        .step-node.active .step-dot {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-on-primary);
+            color: var(--accent-on-primary);
+            box-shadow: 0 0 0 4px rgba(200, 243, 90, 0.35);
+        }
+        .step-node.rejected .step-dot {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: #ffffff;
+        }
+
+        /* Modal Theme Adaptation */
+        .modal-content {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 26px;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal-header, .modal-footer {
+            border-color: var(--border-color);
+        }
+        [data-theme="dark"] .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        .table {
+            color: var(--text-primary);
+            --bs-table-bg: transparent;
+            --bs-table-hover-bg: var(--bg-elevated);
+            --bs-table-border-color: var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         STICKY GLASSMORPHIC NAVIGATION BAR
+         ========================================================================== -->
+    <header class="se-navbar py-2.5">
+        <div class="container-xxl px-3 px-md-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                <!-- ShopEasy Brand & Custom Animated SVG Logo -->
+                <a href="#home" onclick="navigateTo('home')" class="d-flex align-items-center gap-2.5 flex-shrink-0 group">
+                    <div class="logo-emblem d-flex align-items-center justify-content-center rounded-4 p-1.5" style="background: var(--text-primary); color: var(--accent-primary);">
+                        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 13V10C11 6.13401 14.134 3 18 3C21.866 3 25 6.13401 25 10V13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                            <rect x="6" y="12" width="24" height="20" rx="6" fill="currentColor"/>
+                            <path d="M13.5 22L16.5 25L23 18.5" stroke="#111613" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="29" cy="7" r="2.5" fill="#c8f35a"/>
+                        </svg>
+                    </div>
+                    <div class="d-flex flex-column lh-1">
+                        <span class="fw-800 fs-4 tracking-tight" style="font-weight: 800; letter-spacing: -0.03em;">Shop<span style="color: var(--accent-warm);">Easy</span></span>
+                        <span class="d-none d-sm-inline" style="font-size: 0.65rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;"></span>
+                    </div>
+                </a>
+
+                <!-- Global Search Pill -->
+                <div class="flex-grow-1 mx-1 mx-md-3" style="max-width: 440px;">
+                    <div class="position-relative">
+                        <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3" style="color: var(--text-muted);"></i>
+                        <input type="text" id="globalSearchInput" class="form-control se-input rounded-pill ps-5 pe-5 py-2" placeholder="Search 100+ products, brands, gear..." aria-label="Search products">
+                        <button type="button" id="clearGlobalSearchBtn" onclick="clearSearchQuery()" class="btn btn-sm position-absolute top-50 end-0 translate-middle-y me-2 d-none border-0 p-1" style="color: var(--text-muted);" title="Clear search">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Action Cluster -->
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <!-- Nav Links (Desktop) -->
+                    <nav class="d-none xl-flex d-lg-flex align-items-center gap-1 me-1">
+                        <button type="button" onclick="navigateTo('home')" data-nav="home" class="btn btn-ghost-pill btn-sm py-1.5 px-3">Home</button>
+                        <button type="button" onclick="navigateTo('store')" data-nav="store" class="btn btn-ghost-pill btn-sm py-1.5 px-3">Store</button>
+                        <button type="button" onclick="navigateTo('my-orders')" data-nav="my-orders" class="btn btn-ghost-pill btn-sm py-1.5 px-3">Orders</button>
+                    </nav>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="icon-circle-btn" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Wishlist Button -->
+                    <button type="button" onclick="openWishlistModal()" class="icon-circle-btn" title="Saved Wishlist">
+                        <i class="bi bi-heart-fill text-danger"></i>
+                        <span id="navWishlistBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">0</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button type="button" onclick="navigateTo('cart')" class="icon-circle-btn" title="Shopping Cart">
+                        <i class="bi bi-bag-fill"></i>
+                        <span id="navCartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--accent-primary); color: var(--accent-on-primary); font-size: 0.65rem; font-weight: 800;">0</span>
+                    </button>
+
+                    <!-- Dynamic User Auth Pill / Dropdown -->
+                    <div id="navAuthContainer"></div>
+                </div>
+            </div>
+
+            <!-- Mobile Quick Nav Strip -->
+            <div class="d-flex d-lg-none align-items-center justify-content-center gap-2 pt-2 mt-2 border-top" style="border-color: var(--border-color) !important;">
+                <button type="button" onclick="navigateTo('home')" data-nav="home" class="btn btn-ghost-pill btn-sm py-1 px-3 flex-fill justify-content-center">Home</button>
+                <button type="button" onclick="navigateTo('store')" data-nav="store" class="btn btn-ghost-pill btn-sm py-1 px-3 flex-fill justify-content-center">Store (100)</button>
+                <button type="button" onclick="navigateTo('my-orders')" data-nav="my-orders" class="btn btn-ghost-pill btn-sm py-1 px-3 flex-fill justify-content-center">Orders</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         DYNAMIC MAIN VIEWPORT CONTAINER
+         ========================================================================== -->
+    <main id="appViewport" class="flex-grow-1"></main>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer class="mt-5 py-4 border-top" style="background-color: var(--bg-surface); border-color: var(--border-color) !important;">
+        <div class="container-xxl px-3 px-md-4">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-4 d-flex align-items-center gap-2">
+                    <div class="rounded-3 p-1.5 d-inline-flex" style="background: var(--text-primary); color: var(--accent-primary);">
+                        <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
+                            <path d="M11 13V10C11 6.13401 14.134 3 18 3C21.866 3 25 6.13401 25 10V13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            <rect x="6" y="12" width="24" height="20" rx="6" fill="currentColor"/>
+                            <path d="M13.5 22L16.5 25L23 18.5" stroke="#111613" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="fw-bold">ShopEasy</span>
+                    <span class="small" style="color: var(--text-muted);">© 2026 All Rights Reserved.</span>
+                </div>
+                <div class="col-md-4 text-md-center">
+                    <div class="d-inline-flex gap-3 small fw-semibold" style="color: var(--text-secondary);">
+                        <a href="#home" onclick="navigateTo('home')">Home</a>
+                        <a href="#store" onclick="navigateTo('store')">Catalog</a>
+                        <a href="#cart" onclick="navigateTo('cart')">Cart</a>
+                        <a href="#my-orders" onclick="navigateTo('my-orders')">Track Order</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button type="button" onclick="confirmResetDemoData()" class="btn btn-sm btn-ghost-pill">
+                        <i class="bi bi-arrow-clockwise"></i> Reset 100 Demo Products
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         REUSABLE MODALS (PRODUCT DETAILS, WISHLIST, ADMIN CRUD, ORDER DETAILS)
+         ========================================================================== -->
+
+    <!-- 1. Product Quick-View / Details Modal -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content overflow-hidden">
+                <div class="modal-header border-0 pb-0">
+                    <span id="detailModalCategory" class="badge rounded-pill px-3 py-2" style="background-color: var(--badge-bg); color: var(--text-primary);">Category</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden" style="background: var(--bg-elevated); aspect-ratio: 1/1;">
+                                <img id="detailModalImg" src="" alt="Product" class="w-100 h-100 object-fit-cover">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-warning text-dark fw-bold"><i class="bi bi-star-fill"></i> <span id="detailModalRating">4.9</span></span>
+                                <span id="detailModalStock" class="small fw-semibold text-success">In Stock</span>
+                            </div>
+                            <h3 id="detailModalTitle" class="fw-bold mb-2">Product Title</h3>
+                            <h4 id="detailModalPrice" class="fw-bold mb-3" style="color: var(--accent-warm);">Rs. 0</h4>
+                            <p id="detailModalDesc" class="small mb-4" style="color: var(--text-secondary); line-height: 1.65;">Description</p>
+
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <span class="small fw-bold">Quantity:</span>
+                                <div class="d-inline-flex align-items-center rounded-pill p-1" style="background: var(--bg-elevated); border: 1px solid var(--border-color);">
+                                    <button type="button" class="btn btn-sm rounded-circle" onclick="adjustModalQty(-1)" style="width: 32px; height: 32px; color: var(--text-primary);"><i class="bi bi-dash"></i></button>
+                                    <span id="detailModalQty" class="px-3 fw-bold">1</span>
+                                    <button type="button" class="btn btn-sm rounded-circle" onclick="adjustModalQty(1)" style="width: 32px; height: 32px; color: var(--text-primary);"><i class="bi bi-plus"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="button" id="detailModalAddBtn" class="btn btn-lime flex-grow-1 justify-content-center py-2.5">
+                                    <i class="bi bi-bag-plus-fill"></i> Add to Cart
+                                </button>
+                                <button type="button" id="detailModalWishBtn" class="icon-circle-btn" style="width: 46px; height: 46px;" title="Toggle Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Wishlist Modal -->
+    <div class="modal fade" id="wishlistModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-heart-fill text-danger me-2"></i>Your Saved Wishlist</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="wishlistModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Admin Add/Edit Product Modal -->
+    <div class="modal fade" id="adminProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="adminProductForm" onsubmit="saveAdminProduct(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="adminProductModalTitle">Add New Product</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body space-y-3">
+                        <input type="hidden" id="adminProdId">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Product Title *</label>
+                            <input type="text" id="adminProdTitle" class="form-control se-input" required placeholder="e.g., Studio Wireless Pro Headphones">
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Price (Rs.) *</label>
+                                <input type="number" id="adminProdPrice" class="form-control se-input" min="1" required placeholder="4500">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Category *</label>
+                                <select id="adminProdCategory" class="form-select se-input" required></select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Product Image URL *</label>
+                            <input type="url" id="adminProdImage" class="form-control se-input" required placeholder="https://images.unsplash.com/...">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold">Description *</label>
+                            <textarea id="adminProdDesc" class="form-control se-input" rows="3" required placeholder="Detailed product specifications and features..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-ghost-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-lime"><i class="bi bi-check-circle-fill"></i> Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Admin Add/Edit Category Modal -->
+    <div class="modal fade" id="adminCategoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <form id="adminCategoryForm" onsubmit="saveAdminCategory(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="adminCategoryModalTitle">Add Category</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="adminCatId">
+                        <label class="form-label small fw-bold">Category Name *</label>
+                        <input type="text" id="adminCatName" class="form-control se-input" required placeholder="e.g., Smart Home">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-ghost-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-lime">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Admin Order Details Modal -->
+    <div class="modal fade" id="adminOrderDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="orderDetailModalHeader">Order Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="orderDetailModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastStack" style="z-index: 1090;"></div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ==========================================================================
+         SHOPEASY APPLICATION ENGINE (ES6+ MODULAR ARCHITECTURE)
+         ========================================================================== -->
+    <script>
+        /* ==========================================================================
+           1. STORAGE & SEED DATA ENGINE (100 DISTINCT PRODUCTS + REAL VERIFIED IMAGES)
+           ========================================================================== */
+        const KEYS = {
+            USERS: 'users',
+            CURRENT_USER: 'currentUser',
+            PRODUCTS: 'products',
+            CATEGORIES: 'categories',
+            CART: 'cart',
+            ORDERS: 'orders',
+            WISHLIST: 'shopeasy_wishlist',
+            NOTIFICATIONS: 'shopeasy_notifications',
+            THEME: 'shopeasy_theme'
+        };
+
+        // Verified high-resolution Unsplash photo pools mapped accurately per category
+        const CATEGORY_IMAGE_POOLS = {
+            'Audio & Headphones': [
+                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Sneakers & Footwear': [
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Watches & Wearables': [
+                'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Apparel & Streetwear': [
+                'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Tech & Gadgets': [
+                'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Bags & Accessories': [
+                'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Home & Desk Setup': [
+                'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=80'
+            ],
+            'Fitness & Lifestyle': [
+                'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=80'
+            ]
+        };
+
+        // 100 distinct product blueprints so every single product has a unique name, price, category, and real image
+        const PRODUCT_CATALOG_BLUEPRINTS = [
+            // 1-15: Audio & Headphones
+            { title: 'Sequoia Studio ANC Wireless Headphones', category: 'Audio & Headphones', price: 14500, imgIdx: 0 },
+            { title: 'X-Bud Pro Spatial Earbuds', category: 'Audio & Headphones', price: 7800, imgIdx: 3 },
+            { title: 'Surface Acoustic Over-Ear Monitor', category: 'Audio & Headphones', price: 18900, imgIdx: 1 },
+            { title: 'Pulse Mini 360 Bluetooth Speaker', category: 'Audio & Headphones', price: 6200, imgIdx: 4 },
+            { title: 'Vortex Open-Back Reference Cans', category: 'Audio & Headphones', price: 24500, imgIdx: 2 },
+            { title: 'AeroPods Lite True Wireless', category: 'Audio & Headphones', price: 4900, imgIdx: 3 },
+            { title: 'SonicBoom Bass Bar Portable', category: 'Audio & Headphones', price: 9400, imgIdx: 4 },
+            { title: 'Harmonic Carbon DJ Headphones', category: 'Audio & Headphones', price: 13200, imgIdx: 5 },
+            { title: 'EchoQuiet Hybrid Noise Cancelling', category: 'Audio & Headphones', price: 16400, imgIdx: 0 },
+            { title: 'Nimbus Velvet Studio Headset', category: 'Audio & Headphones', price: 11800, imgIdx: 1 },
+            { title: 'WaveRider Waterproof Sport Buds', category: 'Audio & Headphones', price: 5600, imgIdx: 3 },
+            { title: 'Aura Hi-Res DAC Headphone Amp', category: 'Audio & Headphones', price: 15500, imgIdx: 2 },
+            { title: 'RhythmBox Wooden Tabletop Speaker', category: 'Audio & Headphones', price: 12900, imgIdx: 4 },
+            { title: 'PureTone Acoustic Wired Monitors', category: 'Audio & Headphones', price: 8500, imgIdx: 5 },
+            { title: 'Cobalt Blue Limited Edition Cans', category: 'Audio & Headphones', price: 17200, imgIdx: 0 },
+
+            // 16-30: Sneakers & Footwear
+            { title: 'URBNLACE Mocha Suede High-Top', category: 'Sneakers & Footwear', price: 12800, imgIdx: 3 },
+            { title: 'Velocity Crimson Air Runner', category: 'Sneakers & Footwear', price: 9600, imgIdx: 0 },
+            { title: 'CloudStride Triple White Trainer', category: 'Sneakers & Footwear', price: 8900, imgIdx: 2 },
+            { title: 'StreetCourt Retro Low Sneakers', category: 'Sneakers & Footwear', price: 10500, imgIdx: 1 },
+            { title: 'Canvas Classic Skate Slip-On', category: 'Sneakers & Footwear', price: 5400, imgIdx: 4 },
+            { title: 'NeonVolt Marathon Carbon Shoe', category: 'Sneakers & Footwear', price: 15800, imgIdx: 5 },
+            { title: 'Apex Trail Grip All-Terrain', category: 'Sneakers & Footwear', price: 11400, imgIdx: 1 },
+            { title: 'Minimalist Pebble Leather Court', category: 'Sneakers & Footwear', price: 13500, imgIdx: 3 },
+            { title: 'AeroMesh Breathable Gym Kicks', category: 'Sneakers & Footwear', price: 7200, imgIdx: 0 },
+            { title: 'Heritage Dunk Pastel Edition', category: 'Sneakers & Footwear', price: 14200, imgIdx: 2 },
+            { title: 'Phantom Stealth Runner Black', category: 'Sneakers & Footwear', price: 9900, imgIdx: 5 },
+            { title: 'Sunburst Retro Jogger 88', category: 'Sneakers & Footwear', price: 8400, imgIdx: 4 },
+            { title: 'Alpine Knit Sock-Fit Sneaker', category: 'Sneakers & Footwear', price: 10800, imgIdx: 0 },
+            { title: 'Dune Sand Suede Desert Runner', category: 'Sneakers & Footwear', price: 11900, imgIdx: 3 },
+            { title: 'PulseTrack Cross-Training Shoe', category: 'Sneakers & Footwear', price: 9100, imgIdx: 1 },
+
+            // 31-43: Watches & Wearables
+            { title: 'ChronoMinimal Silver Mesh Watch', category: 'Watches & Wearables', price: 11500, imgIdx: 0 },
+            { title: 'Apex Titanium AMOLED Smartwatch', category: 'Watches & Wearables', price: 19500, imgIdx: 2 },
+            { title: 'Obsidian Classic Leather Chronograph', category: 'Watches & Wearables', price: 14800, imgIdx: 1 },
+            { title: 'PulseFit GPS Health Band Pro', category: 'Watches & Wearables', price: 6800, imgIdx: 3 },
+            { title: 'Horizon Sapphire Automatic Diver', category: 'Watches & Wearables', price: 28500, imgIdx: 5 },
+            { title: 'Veloce Sport Silicone Smart Watch', category: 'Watches & Wearables', price: 12400, imgIdx: 4 },
+            { title: 'Bauhaus Slim White Dial Dress Watch', category: 'Watches & Wearables', price: 9800, imgIdx: 0 },
+            { title: 'Nomad Dual-Time GMT Aviator', category: 'Watches & Wearables', price: 21000, imgIdx: 1 },
+            { title: 'ActiveCore ECG Fitness Tracker', category: 'Watches & Wearables', price: 8200, imgIdx: 2 },
+            { title: 'Solaris Rugged Outdoor GPS Watch', category: 'Watches & Wearables', price: 23400, imgIdx: 3 },
+            { title: 'RoseGold Milanese Loop Edition', category: 'Watches & Wearables', price: 13600, imgIdx: 4 },
+            { title: 'Heritage Mechanical Skeleton Watch', category: 'Watches & Wearables', price: 26900, imgIdx: 5 },
+            { title: 'LiteSense Sleep & Recovery Ring', category: 'Watches & Wearables', price: 15200, imgIdx: 2 },
+
+            // 44-56: Apparel & Streetwear
+            { title: 'Heavyweight Organic Cotton Tee', category: 'Apparel & Streetwear', price: 2400, imgIdx: 0 },
+            { title: 'Oversized French Terry Hoodie', category: 'Apparel & Streetwear', price: 5200, imgIdx: 1 },
+            { title: 'TechWear Water-Repellent Bomber', category: 'Apparel & Streetwear', price: 8900, imgIdx: 2 },
+            { title: 'Essential Boxy Fit Graphic Tee', category: 'Apparel & Streetwear', price: 2800, imgIdx: 3 },
+            { title: 'Monochrome Washed Crewneck', category: 'Apparel & Streetwear', price: 4600, imgIdx: 4 },
+            { title: 'Moto Genuine Leather Biker Jacket', category: 'Apparel & Streetwear', price: 18500, imgIdx: 5 },
+            { title: 'Relaxed Utility Cargo Overshirt', category: 'Apparel & Streetwear', price: 5800, imgIdx: 2 },
+            { title: 'Sandstone Fleece Pullover Hoodie', category: 'Apparel & Streetwear', price: 5500, imgIdx: 1 },
+            { title: 'Supima Pique Tailored Polo', category: 'Apparel & Streetwear', price: 3400, imgIdx: 0 },
+            { title: 'Alpine Windbreaker Anorak', category: 'Apparel & Streetwear', price: 7400, imgIdx: 2 },
+            { title: 'Vintage Indigo Denim Trucker', category: 'Apparel & Streetwear', price: 6900, imgIdx: 5 },
+            { title: 'Merino Knit Mock-Neck Sweater', category: 'Apparel & Streetwear', price: 6200, imgIdx: 4 },
+            { title: 'Studio Ribbed Athleisure Set', category: 'Apparel & Streetwear', price: 7800, imgIdx: 3 },
+
+            // 57-70: Tech & Gadgets
+            { title: 'RetroSnap Instant Film Camera', category: 'Tech & Gadgets', price: 16500, imgIdx: 0 },
+            { title: 'Keychron Aluminum Mechanical 75%', category: 'Tech & Gadgets', price: 14200, imgIdx: 1 },
+            { title: 'UltraBook Pro 14 Sleek Workstation', category: 'Tech & Gadgets', price: 145000, imgIdx: 2 },
+            { title: 'ErgoGlide Wireless Vertical Mouse', category: 'Tech & Gadgets', price: 5400, imgIdx: 3 },
+            { title: 'Lumix 35mm Mirrorless Creator Kit', category: 'Tech & Gadgets', price: 98000, imgIdx: 4 },
+            { title: 'CreatorBook 16 OLED Studio Laptop', category: 'Tech & Gadgets', price: 168000, imgIdx: 5 },
+            { title: 'Tactile Brown Switch Wireless Board', category: 'Tech & Gadgets', price: 11800, imgIdx: 1 },
+            { title: 'MagCharge 3-in-1 Aluminum Dock', category: 'Tech & Gadgets', price: 6900, imgIdx: 3 },
+            { title: 'PocketCine 1080p Mini Projector', category: 'Tech & Gadgets', price: 24500, imgIdx: 0 },
+            { title: 'Thunderbolt 4 NVMe 2TB SSD Drive', category: 'Tech & Gadgets', price: 21000, imgIdx: 2 },
+            { title: 'StreamCam 4K Auto-Focus Webcam', category: 'Tech & Gadgets', price: 12500, imgIdx: 4 },
+            { title: 'GaN 100W Quad-Port Fast Charger', category: 'Tech & Gadgets', price: 5800, imgIdx: 3 },
+            { title: 'Precision Stylus & Digital Pad', category: 'Tech & Gadgets', price: 8900, imgIdx: 5 },
+            { title: 'Smart Home Hub & Matter Bridge', category: 'Tech & Gadgets', price: 7600, imgIdx: 1 },
+
+            // 71-80: Bags & Accessories
+            { title: 'Nomad Waterproof 24L Commuter Pack', category: 'Bags & Accessories', price: 8500, imgIdx: 0 },
+            { title: 'Wayfarer Polarized Acetate Shades', category: 'Bags & Accessories', price: 4600, imgIdx: 1 },
+            { title: 'Full-Grain Saddle Leather Tote', category: 'Bags & Accessories', price: 13800, imgIdx: 2 },
+            { title: 'RFID Blocking Slim Bifold Wallet', category: 'Bags & Accessories', price: 3200, imgIdx: 3 },
+            { title: 'Structured Urban Crossbody Satchel', category: 'Bags & Accessories', price: 7400, imgIdx: 4 },
+            { title: 'Weekender Canvas & Leather Duffle', category: 'Bags & Accessories', price: 11900, imgIdx: 0 },
+            { title: 'Aviator Titanium Blue-Light Glasses', category: 'Bags & Accessories', price: 5200, imgIdx: 1 },
+            { title: 'Tech Organizer Cable & Charger Pouch', category: 'Bags & Accessories', price: 2900, imgIdx: 3 },
+            { title: 'Minimalist Cardholder Espresso', category: 'Bags & Accessories', price: 2400, imgIdx: 2 },
+            { title: 'Rolltop Weatherproof Cycling Pack', category: 'Bags & Accessories', price: 9600, imgIdx: 4 },
+
+            // 81-90: Home & Desk Setup
+            { title: 'Architect Halo LED Desk Lamp', category: 'Home & Desk Setup', price: 6800, imgIdx: 0 },
+            { title: 'Artisan Matte Ceramic Pour-Over Mug', category: 'Home & Desk Setup', price: 2200, imgIdx: 1 },
+            { title: 'Nordic Ergonomic Lounge Accent Chair', category: 'Home & Desk Setup', price: 34500, imgIdx: 2 },
+            { title: 'Walnut Monitor Riser & Desk Shelf', category: 'Home & Desk Setup', price: 8900, imgIdx: 3 },
+            { title: 'Terracotta Minimalist Planter Trio', category: 'Home & Desk Setup', price: 3400, imgIdx: 4 },
+            { title: 'Wool Felt Extended Desk Mat', category: 'Home & Desk Setup', price: 3100, imgIdx: 3 },
+            { title: 'Warm Ambient Mushroom Table Lamp', category: 'Home & Desk Setup', price: 5900, imgIdx: 0 },
+            { title: 'Espresso Double-Wall Glass Set', category: 'Home & Desk Setup', price: 2700, imgIdx: 1 },
+            { title: 'Sculpted Mesh Ergonomic Task Chair', category: 'Home & Desk Setup', price: 42000, imgIdx: 2 },
+            { title: 'Ceramic Self-Watering Desk Herb Pot', category: 'Home & Desk Setup', price: 2600, imgIdx: 4 },
+
+            // 91-100: Fitness & Lifestyle
+            { title: 'ThermoFlask 32oz Insulated Bottle', category: 'Fitness & Lifestyle', price: 3500, imgIdx: 0 },
+            { title: 'HexCast Neoprene Dumbbell Pair', category: 'Fitness & Lifestyle', price: 6400, imgIdx: 1 },
+            { title: 'AlignPro Natural Cork Yoga Mat', category: 'Fitness & Lifestyle', price: 5800, imgIdx: 2 },
+            { title: 'SpeedBearings Weighted Jump Rope', category: 'Fitness & Lifestyle', price: 2400, imgIdx: 3 },
+            { title: 'DeepTissue Percussion Massage Gun', category: 'Fitness & Lifestyle', price: 11200, imgIdx: 4 },
+            { title: 'Copper Vacuum Travel Tumbler', category: 'Fitness & Lifestyle', price: 3100, imgIdx: 0 },
+            { title: 'Adjustable Cast-Iron Kettlebell', category: 'Fitness & Lifestyle', price: 9500, imgIdx: 1 },
+            { title: 'High-Density Foam Recovery Roller', category: 'Fitness & Lifestyle', price: 2900, imgIdx: 2 },
+            { title: 'Fabric Resistance Booty & Squat Bands', category: 'Fitness & Lifestyle', price: 2100, imgIdx: 3 },
+            { title: 'ProGrip Gymnastic Wooden Rings', category: 'Fitness & Lifestyle', price: 4800, imgIdx: 4 }
+        ];
+
+        // Generate bulletproof inline SVG data-URI fallback if offline or external image fails
+        function getFallbackImageURI(title = 'ShopEasy', category = 'Product') {
+            const safeTitle = String(title).replace(/[<>&'"]/g, '').slice(0, 24);
+            const safeCat = String(category).replace(/[<>&'"]/g, '').slice(0, 22);
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#231c18"/>
+                        <stop offset="100%" stop-color="#3d3029"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="450" fill="url(#g)"/>
+                <circle cx="300" cy="185" r="54" fill="#c8f35a" opacity="0.18"/>
+                <text x="300" y="193" font-family="sans-serif" font-size="28" font-weight="bold" fill="#c8f35a" text-anchor="middle">SE</text>
+                <text x="300" y="275" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f7f3ef" text-anchor="middle">${safeTitle}</text>
+                <text x="300" y="305" font-family="sans-serif" font-size="14" fill="#bfb5ad" text-anchor="middle">${safeCat}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function handleImgError(imgEl, title, category) {
+            imgEl.onerror = null;
+            imgEl.src = getFallbackImageURI(title, category);
+        }
+
+        const StoreDB = {
+            get(key, fallback = []) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (err) {
+                    console.error('LocalStorage read error:', err);
+                    return fallback;
+                }
+            },
+            set(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (err) {
+                    console.error('LocalStorage write error:', err);
+                }
+            },
+            init(forceReset = false) {
+                // Seed Categories
+                if (forceReset || !localStorage.getItem(KEYS.CATEGORIES)) {
+                    const cats = Object.keys(CATEGORY_IMAGE_POOLS).map((name, idx) => ({
+                        id: `CAT-${101 + idx}`,
+                        name
+                    }));
+                    this.set(KEYS.CATEGORIES, cats);
+                }
+
+                // Seed 100 Distinct Products
+                const existingProducts = this.get(KEYS.PRODUCTS, []);
+                if (forceReset || existingProducts.length < 100) {
+                    const products = PRODUCT_CATALOG_BLUEPRINTS.map((item, idx) => {
+                        const pool = CATEGORY_IMAGE_POOLS[item.category] || CATEGORY_IMAGE_POOLS['Tech & Gadgets'];
+                        const image = pool[item.imgIdx % pool.length];
+                        return {
+                            id: `PRD-${1001 + idx}`,
+                            title: item.title,
+                            category: item.category,
+                            price: item.price,
+                            image,
+                            description: `Engineered for everyday excellence. The ${item.title} blends refined materials, ergonomic comfort, and dependable performance—curated exclusively for ShopEasy members.`,
+                            rating: (4.5 + ((idx % 5) * 0.1)).toFixed(1),
+                            stock: 12 + (idx % 35),
+                            seller: 'ShopEasy Official Store'
+                        };
+                    });
+                    this.set(KEYS.PRODUCTS, products);
+                }
+
+                // Seed Default Users (Admin + Demo Customer)
+                if (forceReset || !localStorage.getItem(KEYS.USERS)) {
+                    this.set(KEYS.USERS, [
+                        {
+                            id: 'USR-ADMIN-01',
+                            name: 'Store Administrator',
+                            email: 'admin@shopeasy.com',
+                            password: 'admin123',
+                            role: 'admin'
+                        },
+                        {
+                            id: 'USR-CUST-01',
+                            name: 'Ryman Alex',
+                            email: 'ryman@shopeasy.com',
+                            password: 'password123',
+                            role: 'customer'
+                        }
+                    ]);
+                }
+
+                if (forceReset || !localStorage.getItem(KEYS.CART)) this.set(KEYS.CART, []);
+                if (forceReset || !localStorage.getItem(KEYS.ORDERS)) this.set(KEYS.ORDERS, []);
+                if (forceReset || !localStorage.getItem(KEYS.WISHLIST)) this.set(KEYS.WISHLIST, []);
+                if (forceReset || !localStorage.getItem(KEYS.NOTIFICATIONS)) this.set(KEYS.NOTIFICATIONS, []);
+            }
+        };
+
+        /* ==========================================================================
+           2. APPLICATION STATE & ROUTER
+           ========================================================================== */
+        const AppState = {
+            route: 'home',
+            selectedCategory: 'All',
+            searchQuery: '',
+            sortBy: 'featured',
+            visibleCount: 16,
+            adminTab: 'overview',
+            pendingRedirectAfterLogin: null,
+            activeHeroSwatch: 0,
+            modalProductId: null,
+            modalQty: 1
+        };
+
+        const HERO_SWATCHES = [
+            {
+                name: 'Cobalt Acoustic Blue',
+                color: '#2563eb',
+                tag: 'Music is Classic',
+                headline: 'Sequoia Inspiring Musico.',
+                sub: 'Clear Sounds — Precision spatial drivers with 45-hour adaptive noise cancellation.',
+                productId: 'PRD-1001',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                name: 'Sunset Crimson Runner',
+                color: '#f97316',
+                tag: 'Step Bold, Stay Iconic',
+                headline: 'Velocity Crimson Air Runner.',
+                sub: 'Featherweight responsive foam engineered for street dominance and all-day comfort.',
+                productId: 'PRD-1017',
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                name: 'Emerald Studio Monitor',
+                color: '#10b981',
+                tag: 'Studio Reference',
+                headline: 'Surface Acoustic Over-Ear.',
+                sub: 'Lossless wireless transmission wrapped in breathable memory-foam ear cushions.',
+                productId: 'PRD-1003',
+                image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                name: 'URBNLACE Mocha Edition',
+                color: '#9c7458',
+                tag: 'Limited Drop',
+                headline: 'URBNLACE Mocha High-Top.',
+                sub: 'Hand-finished nubuck suede silhouette built for timeless urban streetwear.',
+                productId: 'PRD-1016',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                name: 'Titanium Chrono Silver',
+                color: '#06b6d4',
+                tag: 'Smart Wearable',
+                headline: 'Apex Titanium AMOLED Watch.',
+                sub: 'Sapphire crystal display with 14-day battery life and precision health telemetry.',
+                productId: 'PRD-1032',
+                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85'
+            }
+        ];
+
+        function navigateTo(route, options = {}) {
+            if (options.category !== undefined) AppState.selectedCategory = options.category;
+            if (options.adminTab !== undefined) AppState.adminTab = options.adminTab;
+            if (options.resetPagination) AppState.visibleCount = 16;
+
+            const currentUser = StoreDB.get(KEYS.CURRENT_USER, null);
+
+            // Admin Route Protection
+            if (route === 'admin-dashboard') {
+                if (!currentUser || currentUser.role !== 'admin') {
+                    AppState.pendingRedirectAfterLogin = 'admin-dashboard';
+                    showToast('Please sign in with authorized credentials to continue.', 'warning');
+                    route = 'login';
+                }
+            }
+
+            // Checkout Route Protection
+            if (route === 'checkout') {
+                const cart = StoreDB.get(KEYS.CART, []);
+                if (cart.length === 0) {
+                    showToast('Your shopping cart is empty.', 'warning');
+                    route = 'store';
+                } else if (!currentUser) {
+                    AppState.pendingRedirectAfterLogin = 'checkout';
+                    showToast('Please sign in or create an account to complete checkout.', 'info');
+                    route = 'login';
+                }
+            }
+
+            AppState.route = route;
+            if (window.location.hash !== '#' + route) {
+                history.replaceState(null, '', '#' + route);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderApp();
+        }
+
+        /* ==========================================================================
+           3. DARK / LIGHT THEME ENGINE
+           ========================================================================== */
+        function applyTheme(theme) {
+            const validTheme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', validTheme);
+            StoreDB.set(KEYS.THEME, validTheme);
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.className = validTheme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'light' ? 'dark' : 'light';
+            applyTheme(next);
+            showToast(`Switched to ${next === 'dark' ? 'Dark Luxury' : 'Crisp Light'} Mode`, 'info');
+        }
+
+        /* ==========================================================================
+           4. TOAST FEEDBACK SYSTEM
+           ========================================================================== */
+        function showToast(message, variant = 'success') {
+            const stack = document.getElementById('toastStack');
+            if (!stack) return;
+
+            const iconMap = {
+                success: 'bi-check-circle-fill text-success',
+                danger: 'bi-exclamation-triangle-fill text-danger',
+                warning: 'bi-exclamation-circle-fill text-warning',
+                info: 'bi-stars text-info'
+            };
+
+            const toastEl = document.createElement('div');
+            toastEl.className = 'toast align-items-center show border-0 mb-2';
+            toastEl.style.cssText = 'background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong) !important; border-radius: 16px; box-shadow: var(--shadow-lg);';
+            toastEl.innerHTML = `
+                <div class="d-flex align-items-center p-3 gap-2.5">
+                    <i class="bi ${iconMap[variant] || iconMap.success} fs-5"></i>
+                    <div class="toast-body p-0 fw-semibold small flex-grow-1">${message}</div>
+                    <button type="button" class="btn-close ms-2" onclick="this.closest('.toast').remove()" aria-label="Close"></button>
+                </div>
+            `;
+            stack.appendChild(toastEl);
+            setTimeout(() => {
+                if (toastEl.parentNode) toastEl.remove();
+            }, 3400);
+        }
+
+        /* ==========================================================================
+           5. CART, WISHLIST & SEARCH ACTIONS
+           ========================================================================== */
+        function addToCart(productId, qty = 1) {
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const cart = StoreDB.get(KEYS.CART, []);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += qty;
+            } else {
+                cart.push({
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    image: product.image,
+                    category: product.category,
+                    quantity: qty
+                });
+            }
+            StoreDB.set(KEYS.CART, cart);
+            updateHeaderCounters();
+            showToast(`Added "${product.title}" (${qty}) to cart!`, 'success');
+            if (AppState.route === 'cart') renderApp();
+        }
+
+        function updateCartQuantity(productId, delta) {
+            let cart = StoreDB.get(KEYS.CART, []);
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) {
+                const removedTitle = cart[idx].title;
+                cart.splice(idx, 1);
+                showToast(`Removed "${removedTitle}" from cart.`, 'info');
+            }
+            StoreDB.set(KEYS.CART, cart);
+            updateHeaderCounters();
+            renderApp();
+        }
+
+        function removeCartItem(productId) {
+            let cart = StoreDB.get(KEYS.CART, []);
+            cart = cart.filter(item => item.id !== productId);
+            StoreDB.set(KEYS.CART, cart);
+            updateHeaderCounters();
+            showToast('Item removed from cart.', 'info');
+            renderApp();
+        }
+
+        function clearCart() {
+            StoreDB.set(KEYS.CART, []);
+            updateHeaderCounters();
+            showToast('Shopping cart cleared.', 'info');
+            renderApp();
+        }
+
+        function toggleWishlist(productId) {
+            let wishlist = StoreDB.get(KEYS.WISHLIST, []);
+            const exists = wishlist.includes(productId);
+            if (exists) {
+                wishlist = wishlist.filter(id => id !== productId);
+                showToast('Removed from Wishlist.', 'info');
+            } else {
+                wishlist.push(productId);
+                showToast('Saved to your Wishlist!', 'success');
+            }
+            StoreDB.set(KEYS.WISHLIST, wishlist);
+            updateHeaderCounters();
+
+            // Update modal heart button if open
+            if (AppState.modalProductId === productId) {
+                const wishBtn = document.getElementById('detailModalWishBtn');
+                if (wishBtn) {
+                    wishBtn.innerHTML = !exists
+                        ? '<i class="bi bi-heart-fill text-danger"></i>'
+                        : '<i class="bi bi-heart"></i>';
+                }
+            }
+            if (['home', 'store'].includes(AppState.route)) {
+                renderApp();
+            }
+        }
+
+        function openWishlistModal() {
+            const wishlistIds = StoreDB.get(KEYS.WISHLIST, []);
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            const items = products.filter(p => wishlistIds.includes(p.id));
+            const body = document.getElementById('wishlistModalBody');
+
+            if (items.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-heart fs-1 mb-2 d-block" style="color: var(--text-muted);"></i>
+                        <h6 class="fw-bold">Your wishlist is empty</h6>
+                        <p class="small mb-3" style="color: var(--text-secondary);">Tap the heart icon on any product to save it here.</p>
+                        <button type="button" class="btn btn-lime btn-sm" data-bs-dismiss="modal" onclick="navigateTo('store')">Explore Store</button>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = items.map(item => `
+                    <div class="d-flex align-items-center gap-3 p-2.5 mb-2 rounded-4" style="background: var(--bg-elevated); border: 1px solid var(--border-color);">
+                        <img src="${item.image}" alt="${item.title}" onerror="handleImgError(this, '${item.title}', '${item.category}')" class="rounded-3 object-fit-cover" style="width: 58px; height: 58px;">
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-bold small text-truncate">${item.title}</div>
+                            <div class="small fw-bold" style="color: var(--accent-warm);">Rs. ${item.price.toLocaleString()}</div>
+                        </div>
+                        <button type="button" class="btn btn-lime btn-sm px-3" onclick="addToCart('${item.id}');"><i class="bi bi-bag-plus"></i></button>
+                        <button type="button" class="btn btn-sm text-danger" onclick="toggleWishlist('${item.id}'); openWishlistModal();" title="Remove"><i class="bi bi-trash"></i></button>
+                    </div>
+                `).join('');
+            }
+
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('wishlistModal'));
+            modal.show();
+        }
+
+        function openProductDetailModal(productId) {
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            AppState.modalProductId = p.id;
+            AppState.modalQty = 1;
+
+            const wishlist = StoreDB.get(KEYS.WISHLIST, []);
+            const isWished = wishlist.includes(p.id);
+
+            document.getElementById('detailModalCategory').textContent = p.category;
+            const imgEl = document.getElementById('detailModalImg');
+            imgEl.src = p.image;
+            imgEl.onerror = () => handleImgError(imgEl, p.title, p.category);
+            document.getElementById('detailModalRating').textContent = p.rating || '4.8';
+            document.getElementById('detailModalStock').textContent = `In Stock (${p.stock || 20} available)`;
+            document.getElementById('detailModalTitle').textContent = p.title;
+            document.getElementById('detailModalPrice').textContent = `Rs. ${Number(p.price).toLocaleString()}`;
+            document.getElementById('detailModalDesc').textContent = p.description;
+            document.getElementById('detailModalQty').textContent = '1';
+
+            const addBtn = document.getElementById('detailModalAddBtn');
+            addBtn.onclick = () => {
+                addToCart(p.id, AppState.modalQty);
+                bootstrap.Modal.getInstance(document.getElementById('productDetailModal')).hide();
+            };
+
+            const wishBtn = document.getElementById('detailModalWishBtn');
+            wishBtn.innerHTML = isWished ? '<i class="bi bi-heart-fill text-danger"></i>' : '<i class="bi bi-heart"></i>';
+            wishBtn.onclick = () => toggleWishlist(p.id);
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('productDetailModal')).show();
+        }
+
+        function adjustModalQty(delta) {
+            AppState.modalQty = Math.max(1, Math.min(25, AppState.modalQty + delta));
+            document.getElementById('detailModalQty').textContent = AppState.modalQty;
+        }
+
+        // Debounced Global Search
+        let searchDebounceTimer = null;
+        document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+            const val = e.target.value;
+            const clearBtn = document.getElementById('clearGlobalSearchBtn');
+            if (val.trim().length > 0) clearBtn.classList.remove('d-none');
+            else clearBtn.classList.add('d-none');
+
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                AppState.searchQuery = val.trim();
+                AppState.visibleCount = 16;
+                if (AppState.route !== 'store' && AppState.searchQuery.length > 0) {
+                    AppState.route = 'store';
+                    history.replaceState(null, '', '#store');
+                }
+                renderApp();
+            }, 220);
+        });
+
+        function clearSearchQuery() {
+            const input = document.getElementById('globalSearchInput');
+            input.value = '';
+            document.getElementById('clearGlobalSearchBtn').classList.add('d-none');
+            AppState.searchQuery = '';
+            AppState.visibleCount = 16;
+            renderApp();
+        }
+
+        function selectHeroSwatch(index) {
+            AppState.activeHeroSwatch = index;
+            renderApp();
+        }
+
+        /* ==========================================================================
+           6. HEADER COUNTERS & AUTH MENU RENDERER
+           ========================================================================== */
+        function updateHeaderCounters() {
+            const cart = StoreDB.get(KEYS.CART, []);
+            const wishlist = StoreDB.get(KEYS.WISHLIST, []);
+            const totalCartItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+            const cartBadge = document.getElementById('navCartBadge');
+            const wishBadge = document.getElementById('navWishlistBadge');
+            if (cartBadge) cartBadge.textContent = totalCartItems;
+            if (wishBadge) wishBadge.textContent = wishlist.length;
+
+            // Highlight active nav pill
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-nav') === AppState.route);
+            });
+
+            // User Pill
+            const user = StoreDB.get(KEYS.CURRENT_USER, null);
+            const authContainer = document.getElementById('navAuthContainer');
+            if (!authContainer) return;
+
+            if (!user) {
+                authContainer.innerHTML = `
+                    <div class="d-flex align-items-center gap-1.5">
+                        <button type="button" onclick="navigateTo('login')" class="btn btn-ghost-pill btn-sm py-1.5 px-3">Login</button>
+                        <button type="button" onclick="navigateTo('signup')" class="btn btn-lime btn-sm py-1.5 px-3">Sign Up</button>
+                    </div>
+                `;
+            } else {
+                const initials = user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                const isAdmin = user.role === 'admin';
+                const unreadNotifs = StoreDB.get(KEYS.NOTIFICATIONS, []).filter(n => !n.read).length;
+
+                authContainer.innerHTML = `
+                    <div class="dropdown">
+                        <button class="btn btn-ghost-pill py-1 px-2.5 d-flex align-items-center gap-2 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold" style="width: 28px; height: 28px; background: var(--accent-primary); color: var(--accent-on-primary); font-size: 0.75rem;">${initials}</span>
+                            <span class="d-none d-md-inline small fw-bold">${user.name.split(' ')[0]}</span>
+                            ${isAdmin && unreadNotifs > 0 ? `<span class="badge rounded-pill bg-danger">${unreadNotifs}</span>` : ''}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2 mt-2" style="background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color) !important; min-width: 220px;">
+                            <li class="px-3 py-2 border-bottom mb-1" style="border-color: var(--border-color) !important;">
+                                <div class="fw-bold small">${user.name}</div>
+                                <div class="text-truncate" style="font-size: 0.72rem; color: var(--text-muted);">${user.email}</div>
+                            </li>
+                            ${isAdmin ? `
+                                <li><button class="dropdown-item rounded-3 py-2 small fw-bold d-flex align-items-center justify-content-between" style="color: var(--text-primary);" onclick="navigateTo('admin-dashboard')">
+                                    <span><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</span>
+                                    ${unreadNotifs > 0 ? `<span class="badge bg-danger rounded-pill">${unreadNotifs}</span>` : ''}
+                                </button></li>
+                            ` : ''}
+                            <li><button class="dropdown-item rounded-3 py-2 small fw-semibold" style="color: var(--text-primary);" onclick="navigateTo('my-orders')"><i class="bi bi-box-seam me-2"></i>My Orders</button></li>
+                            <li><button class="dropdown-item rounded-3 py-2 small fw-semibold" style="color: var(--text-primary);" onclick="openWishlistModal()"><i class="bi bi-heart me-2"></i>Wishlist</button></li>
+                            <li><hr class="dropdown-divider" style="border-color: var(--border-color);"></li>
+                            <li><button class="dropdown-item rounded-3 py-2 small fw-bold text-danger" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        /* ==========================================================================
+           7. VIEW RENDERERS (HOME BENTO, STORE, CART, CHECKOUT, ORDERS, AUTH, ADMIN)
+           ========================================================================== */
+
+        // 7A. HOME BENTO GRID VIEW (Inspired by Nitec Reference Pin)
+        function renderHomeView() {
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            const wishlist = StoreDB.get(KEYS.WISHLIST, []);
+            const swatch = HERO_SWATCHES[AppState.activeHeroSwatch] || HERO_SWATCHES[0];
+
+            // Featured 8 products for Bento preview grid
+            const featuredProducts = products.slice(0, 8);
+            const miniThumbs = [products[15], products[1], products[30], products[44]].filter(Boolean);
+
+            return `
+            <div class="container-xxl px-3 px-md-4 pt-4 view-enter">
+                <!-- BENTO HERO GRID -->
+                <div class="row g-4 mb-5">
+                    <!-- Main Left Hero Card (8 cols) -->
+                    <div class="col-lg-8">
+                        <div class="bento-hero-box p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                            <div class="hero-orb" style="width: 300px; height: 300px; right: -40px; top: -40px; background-color: ${swatch.color};"></div>
+                            <div class="row align-items-center g-4 my-auto position-relative" style="z-index: 2;">
+                                <div class="col-md-6">
+                                    <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background: var(--badge-bg); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                        <i class="bi bi-grid-fill me-1.5" style="color: ${swatch.color};"></i>${swatch.tag}
+                                    </span>
+                                    <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -0.03em; line-height: 1.12;">${swatch.headline}</h1>
+                                    <div class="d-flex align-items-center gap-3 mb-4">
+                                        <span class="fw-bold fs-2" style="color: var(--text-muted); opacity: 0.45;">0${AppState.activeHeroSwatch + 1}</span>
+                                        <div style="height: 1px; width: 36px; background: var(--border-strong);"></div>
+                                        <p class="small mb-0" style="color: var(--text-secondary);">${swatch.sub}</p>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2.5">
+                                        <button type="button" onclick="navigateTo('store')" class="btn btn-lime">
+                                            View All Products
+                                            <span class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 26px; height: 26px; background: var(--accent-on-primary); color: var(--accent-primary);">
+                                                <i class="bi bi-arrow-up-right" style="font-size: 0.8rem;"></i>
+                                            </span>
+                                        </button>
+                                        <button type="button" onclick="openProductDetailModal('${swatch.productId}')" class="btn btn-ghost-pill">
+                                            Inspect Featured
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-center">
+                                    <div class="position-relative d-inline-block">
+                                        <img src="${swatch.image}" alt="${swatch.headline}" onerror="handleImgError(this, '${swatch.headline}', 'Featured')" class="img-fluid rounded-4 shadow-lg animate-float" style="max-height: 310px; width: 100%; object-fit: cover; border: 1px solid var(--border-color);">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Bar inside Hero -->
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4 mt-3 border-top position-relative" style="border-color: var(--border-color) !important; z-index: 2;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="small fw-semibold me-1" style="color: var(--text-muted);">Explore Categories:</span>
+                                    <button type="button" onclick="navigateTo('store', {category: 'Audio & Headphones'})" class="badge rounded-pill border-0 px-3 py-2" style="background: var(--badge-bg); color: var(--text-primary); cursor: pointer;">Audio</button>
+                                    <button type="button" onclick="navigateTo('store', {category: 'Sneakers & Footwear'})" class="badge rounded-pill border-0 px-3 py-2" style="background: var(--badge-bg); color: var(--text-primary); cursor: pointer;">Sneakers</button>
+                                    <button type="button" onclick="navigateTo('store', {category: 'Tech & Gadgets'})" class="badge rounded-pill border-0 px-3 py-2" style="background: var(--badge-bg); color: var(--text-primary); cursor: pointer;">Tech</button>
+                                </div>
+                                <span class="small fw-bold" style="color: var(--text-secondary);">Active Edition: <span style="color: var(--text-primary);">${swatch.name}</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Bento Column (4 cols) -->
+                    <div class="col-lg-4 d-flex flex-column gap-4">
+                        <!-- Popular Colors Interactive Switcher -->
+                        <div class="se-card p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h6 class="fw-bold mb-0">Popular Editions</h6>
+                                <span class="small" style="color: var(--text-muted);">Tap to preview</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+                                ${HERO_SWATCHES.map((s, idx) => `
+                                    <button type="button" onclick="selectHeroSwatch(${idx})" class="color-swatch-btn ${AppState.activeHeroSwatch === idx ? 'active' : ''}" style="background-color: ${s.color};" title="${s.name}" aria-label="${s.name}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Bento Card 2: New Gen X-Bud -->
+                        <div class="se-card se-card-hover p-4 cursor-pointer" onclick="openProductDetailModal('PRD-1002')" style="cursor: pointer;">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <span class="badge rounded-pill mb-2" style="background: var(--badge-bg); color: var(--text-secondary);">New Release</span>
+                                    <h5 class="fw-bold mb-1">New Gen X-Bud</h5>
+                                    <p class="small mb-2" style="color: var(--text-secondary);">Rs. 7,800 • Spatial ANC</p>
+                                    <span class="icon-circle-btn" style="width: 34px; height: 34px;"><i class="bi bi-arrow-up-right"></i></span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=320&q=80" alt="X-Bud" onerror="handleImgError(this, 'New Gen X-Bud', 'Audio')" class="rounded-4 object-fit-cover" style="width: 112px; height: 112px;">
+                            </div>
+                        </div>
+
+                        <!-- Bento Card 3: Surface Headphone -->
+                        <div class="se-card se-card-hover p-4 flex-grow-1 d-flex flex-column justify-content-between" onclick="openProductDetailModal('PRD-1003')" style="cursor: pointer;">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h5 class="fw-bold mb-1">Surface Pro Headphone</h5>
+                                    <p class="small mb-0" style="color: var(--text-secondary);">Boosted with deep studio bass</p>
+                                </div>
+                                <span class="icon-circle-btn" style="width: 36px; height: 36px;"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="rounded-4 overflow-hidden mt-2" style="height: 135px;">
+                                <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80" alt="Surface Headphone" onerror="handleImgError(this, 'Surface Headphone', 'Audio')" class="w-100 h-100 object-fit-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BENTO SECONDARY METRICS & QUICK DISCOVERY STRIP -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-5">
+                        <div class="se-card se-card-hover p-4 h-100 d-flex flex-column justify-content-between" onclick="navigateTo('store')" style="cursor: pointer;">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-0">More Products</h5>
+                                    <span class="small" style="color: var(--text-muted);">100+ curated items ready to ship</span>
+                                </div>
+                                <span class="icon-circle-btn"><i class="bi bi-heart-fill text-danger"></i></span>
+                            </div>
+                            <div class="row g-2">
+                                ${miniThumbs.map(p => `
+                                    <div class="col-3">
+                                        <div class="rounded-3 overflow-hidden" style="aspect-ratio: 1/1; background: var(--bg-elevated);">
+                                            <img src="${p.image}" alt="${p.title}" onerror="handleImgError(this, '${p.title}', '${p.category}')" class="w-100 h-100 object-fit-cover">
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="se-card p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center">
+                            <div class="rounded-circle d-flex flex-column align-items-center justify-content-center mb-2 shadow" style="width: 112px; height: 112px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;">
+                                <span class="fw-bold fs-4 lh-1">100+</span>
+                                <span style="font-size: 0.72rem; opacity: 0.9;">Unique Items</span>
+                            </div>
+                            <div class="badge rounded-pill px-3 py-2 mt-1" style="background: var(--badge-bg); color: var(--text-primary);">
+                                <i class="bi bi-star-fill text-warning me-1"></i> 4.9 Verified Store
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="se-card se-card-hover p-4 h-100 d-flex align-items-center justify-content-between gap-3" onclick="navigateTo('store', {category: 'Sneakers & Footwear'})" style="cursor: pointer;">
+                            <div>
+                                <span class="badge rounded-pill mb-2" style="background: var(--badge-bg); color: var(--accent-warm);"><i class="bi bi-fire me-1"></i>Popular Drop</span>
+                                <h5 class="fw-bold mb-1">URBNLACE Footwear</h5>
+                                <p class="small mb-2" style="color: var(--text-secondary);">Step Bold, Stay Iconic.</p>
+                                <span class="small fw-bold text-decoration-underline">Browse Footwear →</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=320&q=80" alt="Footwear" onerror="handleImgError(this, 'Footwear', 'Sneakers')" class="rounded-4 object-fit-cover" style="width: 115px; height: 125px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEATURED CURATED PRODUCTS SECTION -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1">Featured Highlights</h3>
+                        <p class="small mb-0" style="color: var(--text-secondary);">Hand-picked bestsellers across audio, sneakers, watches, and tech.</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('store')" class="btn btn-dark-pill">
+                        Explore All 100 Products <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="row g-4">
+                    ${featuredProducts.map((p, idx) => renderProductCardHTML(p, wishlist.includes(p.id), idx)).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        // Reusable Product Card Component
+        function renderProductCardHTML(product, isWished, index = 0) {
+            const delay = Math.min(index * 35, 350);
+            return `
+            <div class="col-12 col-sm-6 col-lg-3 stagger-card" style="animation-delay: ${delay}ms;">
+                <div class="se-card se-card-hover p-3 h-100 d-flex flex-column">
+                    <div class="product-img-wrap mb-3">
+                        <img src="${product.image}" alt="${product.title}" loading="lazy" onerror="handleImgError(this, '${product.title}', '${product.category}')" onclick="openProductDetailModal('${product.id}')" style="cursor: pointer;">
+                        <span class="badge rounded-pill position-absolute top-0 start-0 m-2.5 px-2.5 py-1.5" style="background: var(--bg-glass); color: var(--text-primary); backdrop-filter: blur(8px); font-size: 0.7rem;">
+                            ${product.category}
+                        </span>
+                        <button type="button" onclick="toggleWishlist('${product.id}')" class="icon-circle-btn position-absolute top-0 end-0 m-2" style="width: 34px; height: 34px;" title="Save to Wishlist">
+                            <i class="bi ${isWished ? 'bi-heart-fill text-danger' : 'bi-heart'}" style="font-size: 0.85rem;"></i>
+                        </button>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <span class="small fw-semibold" style="color: var(--text-muted); font-size: 0.75rem;">${product.id}</span>
+                        <span class="small fw-bold"><i class="bi bi-star-fill text-warning me-1"></i>${product.rating || '4.8'}</span>
+                    </div>
+
+                    <h6 class="fw-bold mb-1 text-truncate" title="${product.title}" onclick="openProductDetailModal('${product.id}')" style="cursor: pointer;">${product.title}</h6>
+                    <p class="small mb-3 flex-grow-1" style="color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.82rem;">
+                        ${product.description}
+                    </p>
+
+                    <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="border-color: var(--border-color) !important;">
+                        <div>
+                            <div style="font-size: 0.68rem; color: var(--text-muted);">Price</div>
+                            <div class="fw-bold fs-6">Rs. ${Number(product.price).toLocaleString()}</div>
+                        </div>
+                        <div class="d-flex gap-1.5">
+                            <button type="button" onclick="openProductDetailModal('${product.id}')" class="icon-circle-btn" style="width: 38px; height: 38px;" title="Quick View">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button type="button" onclick="addToCart('${product.id}')" class="btn btn-lime btn-sm px-3 py-2">
+                                <i class="bi bi-bag-plus-fill"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // 7B. STORE / CUSTOMER CATALOG VIEW (All 100 Products + Filters + Sorting + Pagination)
+        function renderStoreView() {
+            const allProducts = StoreDB.get(KEYS.PRODUCTS, []);
+            const categories = StoreDB.get(KEYS.CATEGORIES, []);
+            const wishlist = StoreDB.get(KEYS.WISHLIST, []);
+
+            // Filter by category & search query
+            let filtered = allProducts.filter(p => {
+                const matchesCat = AppState.selectedCategory === 'All' || p.category === AppState.selectedCategory;
+                const q = AppState.searchQuery.toLowerCase();
+                const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            // Sort
+            if (AppState.sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (AppState.sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (AppState.sortBy === 'rating') {
+                filtered.sort((a, b) => parseFloat(b.rating || 4.5) - parseFloat(a.rating || 4.5));
+            }
+
+            const visibleProducts = filtered.slice(0, AppState.visibleCount);
+            const hasMore = visibleProducts.length < filtered.length;
+
+            return `
+            <div class="container-xxl px-3 px-md-4 pt-4 view-enter">
+                <!-- Store Header & Controls -->
+                <div class="se-card p-4 mb-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                        <div>
+                            <h2 class="fw-bold mb-1">ShopEasy Complete Catalog</h2>
+                            <p class="small mb-0" style="color: var(--text-secondary);">Showing <strong>${visibleProducts.length}</strong> of <strong>${filtered.length}</strong> verified products</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <label class="small fw-semibold text-nowrap" style="color: var(--text-muted);">Sort by:</label>
+                            <select class="form-select se-input py-2 small" onchange="AppState.sortBy = this.value; renderApp();" style="min-width: 185px;">
+                                <option value="featured" ${AppState.sortBy === 'featured' ? 'selected' : ''}>Featured Curated</option>
+                                <option value="price-asc" ${AppState.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                                <option value="price-desc" ${AppState.sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+                                <option value="rating" ${AppState.sortBy === 'rating' ? 'selected' : ''}>Top Customer Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="d-flex align-items-center gap-2 overflow-x-auto pb-1">
+                        <button type="button" onclick="AppState.selectedCategory='All'; AppState.visibleCount=16; renderApp();" class="btn btn-ghost-pill btn-sm text-nowrap ${AppState.selectedCategory === 'All' ? 'active' : ''}">
+                            All Items (${allProducts.length})
+                        </button>
+                        ${categories.map(cat => {
+                            const count = allProducts.filter(p => p.category === cat.name).length;
+                            return `
+                                <button type="button" onclick="AppState.selectedCategory='${cat.name.replace(/'/g, "\\'")}'; AppState.visibleCount=16; renderApp();" class="btn btn-ghost-pill btn-sm text-nowrap ${AppState.selectedCategory === cat.name ? 'active' : ''}">
+                                    ${cat.name} (${count})
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <!-- Product Grid or Empty State -->
+                ${filtered.length === 0 ? `
+                    <div class="se-card p-5 text-center my-4">
+                        <i class="bi bi-search fs-1 mb-3 d-block" style="color: var(--text-muted);"></i>
+                        <h4 class="fw-bold">No matching products found</h4>
+                        <p class="small mb-4" style="color: var(--text-secondary);">Try adjusting your search keywords or resetting the category filter.</p>
+                        <button type="button" onclick="AppState.selectedCategory='All'; clearSearchQuery();" class="btn btn-lime">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset All Filters
+                        </button>
+                    </div>
+                ` : `
+                    <div class="row g-4">
+                        ${visibleProducts.map((p, idx) => renderProductCardHTML(p, wishlist.includes(p.id), idx)).join('')}
+                    </div>
+
+                    ${hasMore ? `
+                        <div class="text-center mt-5">
+                            <button type="button" onclick="AppState.visibleCount += 20; renderApp();" class="btn btn-lime px-5 py-3">
+                                Load More Products (${filtered.length - visibleProducts.length} remaining) <i class="bi bi-chevron-down"></i>
+                            </button>
+                        </div>
+                    ` : ''}
+                `}
+            </div>
+            `;
+        }
+
+        // 7C. SHOPPING CART VIEW
+        function renderCartView() {
+            const cart = StoreDB.get(KEYS.CART, []);
+            const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
+            const grandTotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+
+            return `
+            <div class="container-xxl px-3 px-md-4 pt-4 view-enter">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">Your Shopping Cart</h2>
+                        <p class="small mb-0" style="color: var(--text-secondary);">Review your items, adjust quantities, and proceed to instant checkout.</p>
+                    </div>
+                    ${cart.length > 0 ? `
+                        <button type="button" onclick="clearCart()" class="btn btn-ghost-pill btn-sm text-danger">
+                            <i class="bi bi-trash3"></i> Clear Cart
+                        </button>
+                    ` : ''}
+                </div>
+
+                ${cart.length === 0 ? `
+                    <div class="se-card p-5 text-center my-4">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 72px; height: 72px; background: var(--bg-elevated);">
+                            <i class="bi bi-bag-x fs-2" style="color: var(--text-muted);"></i>
+                        </div>
+                        <h4 class="fw-bold">Your cart is currently empty</h4>
+                        <p class="small mb-4" style="color: var(--text-secondary);">Explore our 100+ curated products and add your favorites to get started.</p>
+                        <button type="button" onclick="navigateTo('store')" class="btn btn-lime">
+                            <i class="bi bi-shop"></i> Browse Store Catalog
+                        </button>
+                    </div>
+                ` : `
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="se-card p-3 p-md-4">
+                                <div class="table-responsive">
+                                    <table class="table align-middle mb-0">
+                                        <thead>
+                                            <tr class="small text-uppercase" style="color: var(--text-muted);">
+                                                <th>Product</th>
+                                                <th class="text-end">Price</th>
+                                                <th class="text-center">Quantity</th>
+                                                <th class="text-end">Subtotal</th>
+                                                <th class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${cart.map(item => `
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center gap-3">
+                                                            <img src="${item.image}" alt="${item.title}" onerror="handleImgError(this, '${item.title}', '${item.category}')" class="rounded-3 object-fit-cover" style="width: 64px; height: 64px;">
+                                                            <div>
+                                                                <div class="fw-bold small">${item.title}</div>
+                                                                <span class="badge rounded-pill" style="background: var(--badge-bg); color: var(--text-secondary); font-size: 0.7rem;">${item.category}</span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end fw-semibold small">Rs. ${Number(item.price).toLocaleString()}</td>
+                                                    <td class="text-center">
+                                                        <div class="d-inline-flex align-items-center rounded-pill p-1" style="background: var(--bg-elevated); border: 1px solid var(--border-color);">
+                                                            <button type="button" onclick="updateCartQuantity('${item.id}', -1)" class="btn btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; color: var(--text-primary);"><i class="bi bi-dash"></i></button>
+                                                            <span class="px-3 fw-bold small">${item.quantity}</span>
+                                                            <button type="button" onclick="updateCartQuantity('${item.id}', 1)" class="btn btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; color: var(--text-primary);"><i class="bi bi-plus"></i></button>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end fw-bold">Rs. ${(item.price * item.quantity).toLocaleString()}</td>
+                                                    <td class="text-end">
+                                                        <button type="button" onclick="removeCartItem('${item.id}')" class="btn btn-sm text-danger" title="Remove Item">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="se-card p-4">
+                                <h5 class="fw-bold mb-3">Order Summary</h5>
+                                <div class="d-flex justify-content-between mb-2 small">
+                                    <span style="color: var(--text-secondary);">Total Items</span>
+                                    <span class="fw-bold">${totalItems}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 small">
+                                    <span style="color: var(--text-secondary);">Shipping</span>
+                                    <span class="fw-bold text-success">FREE Express</span>
+                                </div>
+                                <hr style="border-color: var(--border-color);">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <span class="fw-bold">Grand Total</span>
+                                    <span class="fw-bold fs-4" style="color: var(--accent-warm);">Rs. ${grandTotal.toLocaleString()}</span>
+                                </div>
+                                <button type="button" onclick="navigateTo('checkout')" class="btn btn-lime w-100 justify-content-center py-3 mb-2">
+                                    Proceed to Checkout <i class="bi bi-arrow-right"></i>
+                                </button>
+                                <button type="button" onclick="navigateTo('store')" class="btn btn-ghost-pill w-100 justify-content-center">
+                                    Continue Shopping
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `}
+            </div>
+            `;
+        }
+
+        // 7D. CHECKOUT VIEW
+        function renderCheckoutView() {
+            const user = StoreDB.get(KEYS.CURRENT_USER, null);
+            const cart = StoreDB.get(KEYS.CART, []);
+            const grandTotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+
+            return `
+            <div class="container-xxl px-3 px-md-4 pt-4 view-enter">
+                <div class="mb-4">
+                    <button type="button" onclick="navigateTo('cart')" class="btn btn-ghost-pill btn-sm mb-2">
+                        <i class="bi bi-arrow-left"></i> Back to Cart
+                    </button>
+                    <h2 class="fw-bold mb-1">Checkout & Delivery Details</h2>
+                    <p class="small mb-0" style="color: var(--text-secondary);">Complete your shipping details to place your order.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="se-card p-4 p-md-5">
+                            <form id="checkoutForm" onsubmit="submitOrderPlacement(event)">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Customer Full Name *</label>
+                                        <input type="text" id="chkFullName" class="form-control se-input" required value="${user ? user.name : ''}" placeholder="Full Name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Email Address *</label>
+                                        <input type="email" id="chkEmail" class="form-control se-input" required value="${user ? user.email : ''}" placeholder="you@example.com">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold">Contact Number *</label>
+                                        <input type="tel" id="chkPhone" class="form-control se-input" required placeholder="+92 300 1234567">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold">Complete Delivery Address *</label>
+                                        <textarea id="chkAddress" class="form-control se-input" rows="3" required placeholder="House/Apartment #, Street, Area, City"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-elevated); border: 1px solid var(--border-color);">
+                                            <i class="bi bi-cash-coin fs-4" style="color: var(--accent-warm);"></i>
+                                            <div>
+                                                <div class="fw-bold small">Cash on Delivery (COD)</div>
+                                                <div style="font-size: 0.78rem; color: var(--text-secondary);">Pay securely upon doorstep delivery. Instant owner order notification enabled.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 pt-2">
+                                        <button type="submit" class="btn btn-lime w-100 justify-content-center py-3 fs-6">
+                                            <i class="bi bi-bag-check-fill"></i> Place Order • Rs. ${grandTotal.toLocaleString()}
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="se-card p-4">
+                            <h5 class="fw-bold mb-3">Order Summary (${cart.reduce((s, i) => s + i.quantity, 0)} items)</h5>
+                            <div class="mb-3" style="max-height: 300px; overflow-y: auto;">
+                                ${cart.map(item => `
+                                    <div class="d-flex align-items-center justify-content-between gap-2 py-2 border-bottom" style="border-color: var(--border-color) !important;">
+                                        <div class="d-flex align-items-center gap-2.5 min-w-0">
+                                            <img src="${item.image}" alt="${item.title}" onerror="handleImgError(this, '${item.title}', '${item.category}')" class="rounded-3 object-fit-cover" style="width: 46px; height: 46px;">
+                                            <div class="min-w-0">
+                                                <div class="fw-semibold small text-truncate">${item.title}</div>
+                                                <div style="font-size: 0.75rem; color: var(--text-muted);">Qty: ${item.quantity} × Rs. ${item.price.toLocaleString()}</div>
+                                            </div>
+                                        </div>
+                                        <span class="fw-bold small text-nowrap">Rs. ${(item.price * item.quantity).toLocaleString()}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="fw-bold">Grand Total</span>
+                                <span class="fw-bold fs-4" style="color: var(--accent-warm);">Rs. ${grandTotal.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function submitOrderPlacement(e) {
+            e.preventDefault();
+            const user = StoreDB.get(KEYS.CURRENT_USER, null);
+            const cart = StoreDB.get(KEYS.CART, []);
+            if (cart.length === 0) return;
+
+            const customerName = document.getElementById('chkFullName').value.trim();
+            const customerEmail = document.getElementById('chkEmail').value.trim();
+            const customerPhone = document.getElementById('chkPhone').value.trim();
+            const deliveryAddress = document.getElementById('chkAddress').value.trim();
+
+            if (!customerName || !customerEmail || !customerPhone || !deliveryAddress) {
+                showToast('Please fill in all required checkout fields.', 'danger');
+                return;
+            }
+
+            const totalAmount = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+            const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+            const orderDate = new Date().toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' });
+
+            const newOrder = {
+                id: orderId,
+                userId: user ? user.id : 'GUEST',
+                customerName,
+                customerEmail,
+                customerPhone,
+                deliveryAddress,
+                items: cart,
+                totalAmount,
+                status: 'Pending',
+                createdAt: orderDate
+            };
+
+            // Save order
+            const orders = StoreDB.get(KEYS.ORDERS, []);
+            orders.unshift(newOrder);
+            StoreDB.set(KEYS.ORDERS, orders);
+
+            // Create Owner/Seller Notification with complete customer details
+            const notifications = StoreDB.get(KEYS.NOTIFICATIONS, []);
+            notifications.unshift({
+                id: 'NTF-' + Date.now(),
+                orderId,
+                customerName,
+                customerEmail,
+                customerPhone,
+                deliveryAddress,
+                itemCount: cart.reduce((s, i) => s + i.quantity, 0),
+                totalAmount,
+                itemsSummary: cart.map(i => `${i.title} (x${i.quantity})`).join(', '),
+                timestamp: orderDate,
+                read: false
+            });
+            StoreDB.set(KEYS.NOTIFICATIONS, notifications);
+
+            // Clear Cart
+            StoreDB.set(KEYS.CART, []);
+            updateHeaderCounters();
+
+            showToast(`Order ${orderId} placed! Store owner has been notified.`, 'success');
+            navigateTo('my-orders');
+        }
+
+        // 7E. CUSTOMER ORDER TRACKING VIEW
+        function renderMyOrdersView() {
+            const user = StoreDB.get(KEYS.CURRENT_USER, null);
+            const allOrders = StoreDB.get(KEYS.ORDERS, []);
+
+            if (!user) {
+                return `
+                <div class="container-xxl px-3 px-md-4 pt-5 view-enter">
+                    <div class="se-card p-5 text-center mx-auto" style="max-width: 520px;">
+                        <i class="bi bi-lock-fill fs-1 mb-3 d-block" style="color: var(--accent-warm);"></i>
+                        <h4 class="fw-bold">Sign In to Track Orders</h4>
+                        <p class="small mb-4" style="color: var(--text-secondary);">Log in to your ShopEasy account to inspect real-time delivery status and order history.</p>
+                        <button type="button" onclick="navigateTo('login')" class="btn btn-lime">Go to Login</button>
+                    </div>
+                </div>
+                `;
+            }
+
+            const myOrders = user.role === 'admin'
+                ? allOrders
+                : allOrders.filter(o => o.userId === user.id || o.customerEmail.toLowerCase() === user.email.toLowerCase());
+
+            return `
+            <div class="container-xxl px-3 px-md-4 pt-4 view-enter">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">Order Tracking & History</h2>
+                        <p class="small mb-0" style="color: var(--text-secondary);">Live status updates synchronized automatically with store fulfillment.</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('store')" class="btn btn-lime btn-sm">
+                        <i class="bi bi-plus-circle"></i> New Order
+                    </button>
+                </div>
+
+                ${myOrders.length === 0 ? `
+                    <div class="se-card p-5 text-center my-4">
+                        <i class="bi bi-box-seam fs-1 mb-3 d-block" style="color: var(--text-muted);"></i>
+                        <h4 class="fw-bold">No orders placed yet</h4>
+                        <p class="small mb-4" style="color: var(--text-secondary);">Once you place an order, you can track its approval and delivery progress right here.</p>
+                        <button type="button" onclick="navigateTo('store')" class="btn btn-lime">Start Shopping</button>
+                    </div>
+                ` : `
+                    <div class="d-flex flex-column gap-4">
+                        ${myOrders.map(order => renderOrderTrackingCard(order)).join('')}
+                    </div>
+                `}
+            </div>
+            `;
+        }
+
+        function getStatusBadgeHTML(status) {
+            const map = {
+                'Pending': 'bg-warning text-dark',
+                'Approved': 'bg-info text-dark',
+                'Processing': 'bg-primary text-white',
+                'Completed': 'bg-success text-white',
+                'Rejected': 'bg-danger text-white'
+            };
+            return `<span class="badge rounded-pill px-3 py-2 fw-bold ${map[status] || 'bg-secondary'}">${status}</span>`;
+        }
+
+        function renderOrderTrackingCard(order) {
+            const steps = ['Pending', 'Approved', 'Processing', 'Completed'];
+            const isRejected = order.status === 'Rejected';
+            const currentIdx = steps.indexOf(order.status);
+
+            return `
+            <div class="se-card p-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom" style="border-color: var(--border-color) !important;">
+                    <div>
+                        <span class="fw-bold fs-5 me-2">${order.id}</span>
+                        <span class="small" style="color: var(--text-muted);">Placed on ${order.createdAt}</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="fw-bold" style="color: var(--accent-warm);">Rs. ${Number(order.totalAmount).toLocaleString()}</span>
+                        ${getStatusBadgeHTML(order.status)}
+                    </div>
+                </div>
+
+                <!-- Visual 4-Step Progress Tracker -->
+                ${isRejected ? `
+                    <div class="alert alert-danger rounded-4 my-3 mb-2 d-flex align-items-center gap-2 small fw-semibold">
+                        <i class="bi bi-x-octagon-fill fs-5"></i> This order was rejected by the administrator. Contact support for details.
+                    </div>
+                ` : `
+                    <div class="order-stepper">
+                        ${steps.map((step, idx) => {
+                            let cls = '';
+                            if (idx < currentIdx || order.status === 'Completed') cls = 'completed';
+                            else if (idx === currentIdx) cls = 'active';
+                            return `
+                                <div class="step-node ${cls}">
+                                    <div class="step-dot">${idx < currentIdx || order.status === 'Completed' ? '<i class="bi bi-check-lg"></i>' : idx + 1}</div>
+                                    <span class="small fw-semibold" style="font-size: 0.74rem;">${step}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `}
+
+                <div class="row g-3 mt-2 pt-2 border-top" style="border-color: var(--border-color) !important;">
+                    <div class="col-md-7">
+                        <div class="small fw-bold mb-2" style="color: var(--text-muted);">Items (${order.items.length})</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            ${order.items.map(i => `
+                                <div class="d-flex align-items-center gap-2 px-2.5 py-1.5 rounded-3" style="background: var(--bg-elevated); border: 1px solid var(--border-color);">
+                                    <img src="${i.image}" alt="${i.title}" onerror="handleImgError(this, '${i.title}', 'Item')" class="rounded-2 object-fit-cover" style="width: 32px; height: 32px;">
+                                    <span class="small fw-semibold">${i.title} ×${i.quantity}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="small fw-bold mb-1" style="color: var(--text-muted);">Delivery Destination</div>
+                        <div class="small">${order.customerName} • ${order.customerPhone}</div>
+                        <div class="small" style="color: var(--text-secondary);">${order.deliveryAddress}</div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // 7F. LUXURY SPLIT-SCREEN LOGIN & SIGNUP (ZERO ADMIN CREDENTIAL HINTS)
+        function renderLoginView() {
+            return `
+            <div class="auth-wrapper view-enter">
+                <div class="auth-split-card row g-0">
+                    <!-- Left Visual Sneaker/Lifestyle Showcase -->
+                    <div class="col-lg-6 auth-visual-pane p-4 p-md-5 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-3 p-1.5 d-inline-flex" style="background: #16110e; color: #c8f35a;">
+                                <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+                                    <path d="M11 13V10C11 6.13401 14.134 3 18 3C21.866 3 25 6.13401 25 10V13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                    <rect x="6" y="12" width="24" height="20" rx="6" fill="currentColor"/>
+                                    <path d="M13.5 22L16.5 25L23 18.5" stroke="#16110e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="fw-bold fs-4 text-white">ShopEasy</span>
+                        </div>
+
+                        <div class="my-4 text-center">
+                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" alt="Featured Footwear" onerror="handleImgError(this, 'ShopEasy', 'Footwear')" class="img-fluid rounded-4 shadow-lg animate-float" style="max-height: 270px; object-fit: cover;">
+                        </div>
+
+                        <div>
+                            <h2 class="fw-bold text-white mb-1" style="letter-spacing: -0.02em;">Step Bold,<br>Stay Iconic.</h2>
+                            <p class="small mb-0" style="color: rgba(255,255,255,0.82);">Access your curated wishlist, express checkout, and live order tracking.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Dark Luxury Form Pane -->
+                    <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <div class="mb-4">
+                            <h3 class="fw-bold text-white mb-1">Welcome Back</h3>
+                            <p class="small mb-0" style="color: #a39890;">Sign in to continue to your ShopEasy account.</p>
+                        </div>
+
+                        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold" style="color: #cfc5bd;">Email Address</label>
+                                <input type="email" id="loginEmail" class="form-control auth-dark-input" required placeholder="name@example.com" autocomplete="email">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-semibold" style="color: #cfc5bd;">Password</label>
+                                <input type="password" id="loginPassword" class="form-control auth-dark-input" required placeholder="Enter your password" autocomplete="current-password">
+                            </div>
+
+                            <button type="submit" class="btn btn-bronze w-100 mb-3">
+                                Sign In <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </form>
+
+                        <div class="text-center small" style="color: #a39890;">
+                            Don't have an account?
+                            <a href="#signup" onclick="navigateTo('signup')" class="fw-bold text-decoration-underline ms-1" style="color: #d6ad8f;">Create Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderSignupView() {
+            return `
+            <div class="auth-wrapper view-enter">
+                <div class="auth-split-card row g-0">
+                    <!-- Left Visual Showcase -->
+                    <div class="col-lg-6 auth-visual-pane p-4 p-md-5 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-3 p-1.5 d-inline-flex" style="background: #16110e; color: #c8f35a;">
+                                <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+                                    <path d="M11 13V10C11 6.13401 14.134 3 18 3C21.866 3 25 6.13401 25 10V13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                    <rect x="6" y="12" width="24" height="20" rx="6" fill="currentColor"/>
+                                    <path d="M13.5 22L16.5 25L23 18.5" stroke="#16110e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="fw-bold fs-4 text-white">ShopEasy</span>
+                        </div>
+
+                        <div class="my-4 text-center">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" alt="Audio Gear" onerror="handleImgError(this, 'ShopEasy', 'Audio')" class="img-fluid rounded-4 shadow-lg animate-float" style="max-height: 260px; object-fit: cover;">
+                        </div>
+
+                        <div>
+                            <h2 class="fw-bold text-white mb-1" style="letter-spacing: -0.02em;">Join the Club,<br>Shop Smarter.</h2>
+                            <p class="small mb-0" style="color: rgba(255,255,255,0.82);">Create your free membership for instant checkout and real-time parcel tracking.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Signup Form Pane -->
+                    <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <div class="mb-4">
+                            <h3 class="fw-bold text-white mb-1">Create Account</h3>
+                            <p class="small mb-0" style="color: #a39890;">Fill in your details below to register.</p>
+                        </div>
+
+                        <form id="signupForm" onsubmit="handleSignupSubmit(event)">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold" style="color: #cfc5bd;">Full Name</label>
+                                <input type="text" id="signupName" class="form-control auth-dark-input" required placeholder="e.g., Ryman Alex">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold" style="color: #cfc5bd;">Email Address</label>
+                                <input type="email" id="signupEmail" class="form-control auth-dark-input" required placeholder="name@example.com">
+                            </div>
+                            <div class="row g-2 mb-4">
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-semibold" style="color: #cfc5bd;">Password</label>
+                                    <input type="password" id="signupPassword" class="form-control auth-dark-input" required minlength="6" placeholder="Min 6 chars">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-semibold" style="color: #cfc5bd;">Confirm Password</label>
+                                    <input type="password" id="signupConfirmPassword" class="form-control auth-dark-input" required minlength="6" placeholder="Re-enter password">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-bronze w-100 mb-3">
+                                Create Account <i class="bi bi-check2-circle ms-1"></i>
+                            </button>
+                        </form>
+
+                        <div class="text-center small" style="color: #a39890;">
+                            Already have an account?
+                            <a href="#login" onclick="navigateTo('login')" class="fw-bold text-decoration-underline ms-1" style="color: #d6ad8f;">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const users = StoreDB.get(KEYS.USERS, []);
+            const matchedUser = users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+            if (!matchedUser) {
+                showToast('Invalid email address or password. Please try again.', 'danger');
+                return;
+            }
+
+            StoreDB.set(KEYS.CURRENT_USER, matchedUser);
+            updateHeaderCounters();
+            showToast(`Welcome back, ${matchedUser.name}!`, 'success');
+
+            if (matchedUser.role === 'admin') {
+                AppState.pendingRedirectAfterLogin = null;
+                navigateTo('admin-dashboard');
+            } else if (AppState.pendingRedirectAfterLogin) {
+                const target = AppState.pendingRedirectAfterLogin;
+                AppState.pendingRedirectAfterLogin = null;
+                navigateTo(target);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        function handleSignupSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirmPassword').value;
+
+            if (!name || !email || !password) {
+                showToast('All fields are required.', 'danger');
+                return;
+            }
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters long.', 'warning');
+                return;
+            }
+            if (password !== confirm) {
+                showToast('Passwords do not match.', 'danger');
+                return;
+            }
+
+            const users = StoreDB.get(KEYS.USERS, []);
+            if (users.some(u => u.email.toLowerCase() === email)) {
+                showToast('An account with this email already exists.', 'warning');
+                return;
+            }
+
+            const newUser = {
+                id: 'USR-' + Date.now(),
+                name,
+                email,
+                password,
+                role: 'customer'
+            };
+
+            users.push(newUser);
+            StoreDB.set(KEYS.USERS, users);
+            StoreDB.set(KEYS.CURRENT_USER, newUser);
+            updateHeaderCounters();
+            showToast(`Account created! Welcome to ShopEasy, ${name}.`, 'success');
+
+            if (AppState.pendingRedirectAfterLogin) {
+                const target = AppState.pendingRedirectAfterLogin;
+                AppState.pendingRedirectAfterLogin = null;
+                navigateTo(target);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem(KEYS.CURRENT_USER);
+            updateHeaderCounters();
+            showToast('You have been logged out.', 'info');
+            navigateTo('home');
+        }
+
+        /* ==========================================================================
+           8. ADMIN DASHBOARD & FULL CRUD ENGINE
+           ========================================================================== */
+        function renderAdminDashboardView() {
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            const categories = StoreDB.get(KEYS.CATEGORIES, []);
+            const users = StoreDB.get(KEYS.USERS, []).filter(u => u.role !== 'admin');
+            const orders = StoreDB.get(KEYS.ORDERS, []);
+            const notifications = StoreDB.get(KEYS.NOTIFICATIONS, []);
+
+            const pendingOrders = orders.filter(o => o.status === 'Pending').length;
+            const completedOrders = orders.filter(o => o.status === 'Completed').length;
+            const totalRevenue = orders.filter(o => o.status !== 'Rejected').reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+            const unreadCount = notifications.filter(n => !n.read).length;
+
+            return `
+            <div class="container-xxl px-3 px-md-4 pt-4 view-enter">
+                <!-- Admin Header -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <span class="badge rounded-pill px-3 py-1.5 mb-2" style="background: var(--accent-primary); color: var(--accent-on-primary); font-weight: 700;">Administrator Control Center</span>
+                        <h2 class="fw-bold mb-0">ShopEasy Management Suite</h2>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" onclick="openAddProductModal()" class="btn btn-lime btn-sm">
+                            <i class="bi bi-plus-lg"></i> Add Product
+                        </button>
+                        <button type="button" onclick="openAddCategoryModal()" class="btn btn-dark-pill btn-sm">
+                            <i class="bi bi-folder-plus"></i> Add Category
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="se-card p-3">
+                            <div class="small fw-semibold mb-1" style="color: var(--text-muted);">Total Products</div>
+                            <div class="fw-bold fs-3">${products.length}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="se-card p-3">
+                            <div class="small fw-semibold mb-1" style="color: var(--text-muted);">Categories</div>
+                            <div class="fw-bold fs-3">${categories.length}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="se-card p-3">
+                            <div class="small fw-semibold mb-1" style="color: var(--text-muted);">Customers</div>
+                            <div class="fw-bold fs-3">${users.length}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="se-card p-3">
+                            <div class="small fw-semibold mb-1" style="color: var(--text-muted);">Total Orders</div>
+                            <div class="fw-bold fs-3">${orders.length}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="se-card p-3">
+                            <div class="small fw-semibold mb-1 text-warning">Pending Orders</div>
+                            <div class="fw-bold fs-3">${pendingOrders}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="se-card p-3">
+                            <div class="small fw-semibold mb-1 text-success">Completed</div>
+                            <div class="fw-bold fs-3">${completedOrders}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button type="button" onclick="AppState.adminTab='overview'; renderApp();" class="btn btn-ghost-pill ${AppState.adminTab === 'overview' ? 'active' : ''}">
+                        <i class="bi bi-bell-fill"></i> Owner Notifications ${unreadCount > 0 ? `<span class="badge bg-danger rounded-pill ms-1">${unreadCount}</span>` : ''}
+                    </button>
+                    <button type="button" onclick="AppState.adminTab='orders'; renderApp();" class="btn btn-ghost-pill ${AppState.adminTab === 'orders' ? 'active' : ''}">
+                        <i class="bi bi-receipt"></i> Orders (${orders.length})
+                    </button>
+                    <button type="button" onclick="AppState.adminTab='products'; renderApp();" class="btn btn-ghost-pill ${AppState.adminTab === 'products' ? 'active' : ''}">
+                        <i class="bi bi-box-seam"></i> Products (${products.length})
+                    </button>
+                    <button type="button" onclick="AppState.adminTab='categories'; renderApp();" class="btn btn-ghost-pill ${AppState.adminTab === 'categories' ? 'active' : ''}">
+                        <i class="bi bi-tags"></i> Categories (${categories.length})
+                    </button>
+                </div>
+
+                <!-- Active Tab Content -->
+                ${renderAdminTabContent(AppState.adminTab, { products, categories, orders, notifications, totalRevenue })}
+            </div>
+            `;
+        }
+
+        function renderAdminTabContent(tab, data) {
+            if (tab === 'overview') {
+                return `
+                <div class="se-card p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Owner Incoming Order Notifications</h5>
+                            <p class="small mb-0" style="color: var(--text-secondary);">Real-time customer & delivery details triggered whenever an order is placed. Gross Revenue: <strong>Rs. ${data.totalRevenue.toLocaleString()}</strong></p>
+                        </div>
+                        ${data.notifications.length > 0 ? `
+                            <button type="button" onclick="markAllNotificationsRead()" class="btn btn-ghost-pill btn-sm">
+                                <i class="bi bi-check2-all"></i> Mark All Read
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${data.notifications.length === 0 ? `
+                        <div class="text-center py-5">
+                            <i class="bi bi-bell-slash fs-1 mb-2 d-block" style="color: var(--text-muted);"></i>
+                            <h6 class="fw-bold">No order notifications yet</h6>
+                            <p class="small mb-0" style="color: var(--text-secondary);">When a customer places an order, full buyer contact & shipping information appears here immediately.</p>
+                        </div>
+                    ` : `
+                        <div class="d-flex flex-column gap-3">
+                            ${data.notifications.map(n => `
+                                <div class="p-3 rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: var(--bg-elevated); border: 1px solid ${n.read ? 'var(--border-color)' : 'var(--accent-warm)'};">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            ${!n.read ? '<span class="badge bg-danger rounded-pill">NEW ORDER</span>' : ''}
+                                            <span class="fw-bold">${n.orderId}</span>
+                                            <span class="small" style="color: var(--text-muted);">• ${n.timestamp}</span>
+                                        </div>
+                                        <div class="small fw-semibold">Buyer: ${n.customerName} (${n.customerEmail} • ${n.customerPhone})</div>
+                                        <div class="small" style="color: var(--text-secondary);">Ship to: ${n.deliveryAddress}</div>
+                                        <div class="small mt-1" style="color: var(--accent-warm);">Items: ${n.itemsSummary}</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold fs-5 mb-2">Rs. ${Number(n.totalAmount).toLocaleString()}</div>
+                                        <button type="button" onclick="AppState.adminTab='orders'; renderApp();" class="btn btn-lime btn-sm">Manage Order</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+                `;
+            }
+
+            if (tab === 'orders') {
+                return `
+                <div class="se-card p-4">
+                    <h5 class="fw-bold mb-3">Customer Orders Management</h5>
+                    ${data.orders.length === 0 ? `
+                        <p class="small text-center py-4" style="color: var(--text-secondary);">No customer orders have been placed yet.</p>
+                    ` : `
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr class="small text-uppercase" style="color: var(--text-muted);">
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Update Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.orders.map(o => `
+                                        <tr>
+                                            <td class="fw-bold small">${o.id}</td>
+                                            <td>
+                                                <div class="fw-semibold small">${o.customerName}</div>
+                                                <div style="font-size: 0.75rem; color: var(--text-muted);">${o.customerEmail}</div>
+                                            </td>
+                                            <td class="small">${o.createdAt}</td>
+                                            <td class="small">${o.items.reduce((s, i) => s + i.quantity, 0)} items</td>
+                                            <td class="fw-bold small">Rs. ${Number(o.totalAmount).toLocaleString()}</td>
+                                            <td>${getStatusBadgeHTML(o.status)}</td>
+                                            <td class="text-end">
+                                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                                    <button type="button" onclick="openAdminOrderDetail('${o.id}')" class="btn btn-sm btn-ghost-pill py-1 px-2.5" title="View Details"><i class="bi bi-eye"></i></button>
+                                                    <button type="button" onclick="updateOrderStatus('${o.id}', 'Approved')" class="btn btn-sm btn-outline-info rounded-pill py-1 px-2.5">Approve</button>
+                                                    <button type="button" onclick="updateOrderStatus('${o.id}', 'Processing')" class="btn btn-sm btn-outline-primary rounded-pill py-1 px-2.5">Process</button>
+                                                    <button type="button" onclick="updateOrderStatus('${o.id}', 'Completed')" class="btn btn-sm btn-outline-success rounded-pill py-1 px-2.5">Complete</button>
+                                                    <button type="button" onclick="updateOrderStatus('${o.id}', 'Rejected')" class="btn btn-sm btn-outline-danger rounded-pill py-1 px-2.5">Reject</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `}
+                </div>
+                `;
+            }
+
+            if (tab === 'products') {
+                return `
+                <div class="se-card p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <h5 class="fw-bold mb-0">Products Catalog (${data.products.length})</h5>
+                        <button type="button" onclick="openAddProductModal()" class="btn btn-lime btn-sm"><i class="bi bi-plus-lg"></i> Add New Product</button>
+                    </div>
+                    <div class="table-responsive" style="max-height: 560px; overflow-y: auto;">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="small text-uppercase" style="color: var(--text-muted);">
+                                    <th>Product</th>
+                                    <th>ID</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.products.map(p => `
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2.5">
+                                                <img src="${p.image}" alt="${p.title}" onerror="handleImgError(this, '${p.title}', '${p.category}')" class="rounded-3 object-fit-cover" style="width: 44px; height: 44px;">
+                                                <span class="fw-semibold small">${p.title}</span>
+                                            </div>
+                                        </td>
+                                        <td class="small" style="color: var(--text-muted);">${p.id}</td>
+                                        <td><span class="badge rounded-pill" style="background: var(--badge-bg); color: var(--text-primary);">${p.category}</span></td>
+                                        <td class="fw-bold small">Rs. ${Number(p.price).toLocaleString()}</td>
+                                        <td class="text-end text-nowrap">
+                                            <button type="button" onclick="openEditProductModal('${p.id}')" class="btn btn-sm btn-ghost-pill py-1 px-2.5 me-1"><i class="bi bi-pencil"></i> Edit</button>
+                                            <button type="button" onclick="deleteAdminProduct('${p.id}')" class="btn btn-sm btn-outline-danger rounded-pill py-1 px-2.5"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                `;
+            }
+
+            if (tab === 'categories') {
+                return `
+                <div class="se-card p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <h5 class="fw-bold mb-0">Product Categories (${data.categories.length})</h5>
+                        <button type="button" onclick="openAddCategoryModal()" class="btn btn-lime btn-sm"><i class="bi bi-plus-lg"></i> Add Category</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="small text-uppercase" style="color: var(--text-muted);">
+                                    <th>Category ID</th>
+                                    <th>Category Name</th>
+                                    <th>Assigned Products</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.categories.map(c => {
+                                    const count = data.products.filter(p => p.category === c.name).length;
+                                    return `
+                                        <tr>
+                                            <td class="small fw-semibold" style="color: var(--text-muted);">${c.id}</td>
+                                            <td class="fw-bold">${c.name}</td>
+                                            <td><span class="badge rounded-pill" style="background: var(--badge-bg); color: var(--text-primary);">${count} items</span></td>
+                                            <td class="text-end">
+                                                <button type="button" onclick="openEditCategoryModal('${c.id}')" class="btn btn-sm btn-ghost-pill py-1 px-2.5 me-1"><i class="bi bi-pencil"></i> Edit</button>
+                                                <button type="button" onclick="deleteAdminCategory('${c.id}')" class="btn btn-sm btn-outline-danger rounded-pill py-1 px-2.5"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                `;
+            }
+            return '';
+        }
+
+        // Admin CRUD Handlers
+
+const adminUser = {
+  id: 'admin_1',
+  fullName: 'ShopEasy Admin',
+  email: 'admin@shopeasy.com',
+  password: 'admin123',
+  role: 'admin'
+};
+let users = JSON.parse(localStorage.getItem('shopeasy_users')) || [];
+if (!users.some(u => u.email === 'admin@shopeasy.com')) {
+  users.push(adminUser);
+  localStorage.setItem('shopeasy_users', JSON.stringify(users));
+}
+console.log('Admin account registered successfully!');
+
+        function populateCategorySelect(selectedName = '') {
+            const cats = StoreDB.get(KEYS.CATEGORIES, []);
+            const sel = document.getElementById('adminProdCategory');
+            sel.innerHTML = cats.map(c => `<option value="${c.name}" ${c.name === selectedName ? 'selected' : ''}>${c.name}</option>`).join('');
+        }
+
+        function openAddProductModal() {
+            document.getElementById('adminProductModalTitle').textContent = 'Add New Product';
+            document.getElementById('adminProdId').value = '';
+            document.getElementById('adminProdTitle').value = '';
+            document.getElementById('adminProdPrice').value = '';
+            document.getElementById('adminProdImage').value = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80';
+            document.getElementById('adminProdDesc').value = '';
+            populateCategorySelect();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('adminProductModal')).show();
+        }
+
+        function openEditProductModal(productId) {
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            document.getElementById('adminProductModalTitle').textContent = `Edit ${p.id}`;
+            document.getElementById('adminProdId').value = p.id;
+            document.getElementById('adminProdTitle').value = p.title;
+            document.getElementById('adminProdPrice').value = p.price;
+            document.getElementById('adminProdImage').value = p.image;
+            document.getElementById('adminProdDesc').value = p.description;
+            populateCategorySelect(p.category);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('adminProductModal')).show();
+        }
+
+        function saveAdminProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('adminProdId').value;
+            const title = document.getElementById('adminProdTitle').value.trim();
+            const price = Number(document.getElementById('adminProdPrice').value);
+            const category = document.getElementById('adminProdCategory').value;
+            const image = document.getElementById('adminProdImage').value.trim();
+            const description = document.getElementById('adminProdDesc').value.trim();
+
+            if (!title || price <= 0 || !category || !image || !description) {
+                showToast('Please fill all product fields with valid data.', 'danger');
+                return;
+            }
+
+            const products = StoreDB.get(KEYS.PRODUCTS, []);
+            if (id) {
+                const idx = products.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], title, price, category, image, description };
+                    showToast(`Updated "${title}" successfully.`, 'success');
+                }
+            } else {
+                const newId = 'PRD-' + (1001 + products.length + Math.floor(Math.random() * 90));
+                products.unshift({
+                    id: newId,
+                    title,
+                    price,
+                    category,
+                    image,
+                    description,
+                    rating: '4.9',
+                    stock: 25
+                });
+                showToast(`Created new product "${title}"!`, 'success');
+            }
+
+            StoreDB.set(KEYS.PRODUCTS, products);
+            bootstrap.Modal.getInstance(document.getElementById('adminProductModal')).hide();
+            renderApp();
+        }
+
+        function deleteAdminProduct(productId) {
+            let products = StoreDB.get(KEYS.PRODUCTS, []);
+            products = products.filter(p => p.id !== productId);
+            StoreDB.set(KEYS.PRODUCTS, products);
+            showToast('Product deleted from catalog.', 'info');
+            renderApp();
+        }
+
+        function openAddCategoryModal() {
+            document.getElementById('adminCategoryModalTitle').textContent = 'Add Category';
+            document.getElementById('adminCatId').value = '';
+            document.getElementById('adminCatName').value = '';
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('adminCategoryModal')).show();
+        }
+
+        function openEditCategoryModal(catId) {
+            const cats = StoreDB.get(KEYS.CATEGORIES, []);
+            const c = cats.find(item => item.id === catId);
+            if (!c) return;
+            document.getElementById('adminCategoryModalTitle').textContent = 'Edit Category';
+            document.getElementById('adminCatId').value = c.id;
+            document.getElementById('adminCatName').value = c.name;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('adminCategoryModal')).show();
+        }
+
+        function saveAdminCategory(e) {
+            e.preventDefault();
+            const id = document.getElementById('adminCatId').value;
+            const name = document.getElementById('adminCatName').value.trim();
+            if (!name) return;
+
+            const cats = StoreDB.get(KEYS.CATEGORIES, []);
+            if (id) {
+                const idx = cats.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    const oldName = cats[idx].name;
+                    cats[idx].name = name;
+                    // Update products under renamed category
+                    const products = StoreDB.get(KEYS.PRODUCTS, []).map(p => p.category === oldName ? { ...p, category: name } : p);
+                    StoreDB.set(KEYS.PRODUCTS, products);
+                    showToast(`Category renamed to "${name}".`, 'success');
+                }
+            } else {
+                if (cats.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                    showToast('Category already exists.', 'warning');
+                    return;
+                }
+                cats.push({ id: 'CAT-' + (101 + cats.length + Math.floor(Math.random() * 50)), name });
+                showToast(`Category "${name}" added!`, 'success');
+            }
+
+            StoreDB.set(KEYS.CATEGORIES, cats);
+            bootstrap.Modal.getInstance(document.getElementById('adminCategoryModal')).hide();
+            renderApp();
+        }
+
+        function deleteAdminCategory(catId) {
+            let cats = StoreDB.get(KEYS.CATEGORIES, []);
+            if (cats.length <= 1) {
+                showToast('At least one category must remain.', 'warning');
+                return;
+            }
+            cats = cats.filter(c => c.id !== catId);
+            StoreDB.set(KEYS.CATEGORIES, cats);
+            showToast('Category deleted.', 'info');
+            renderApp();
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const orders = StoreDB.get(KEYS.ORDERS, []);
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx === -1) return;
+
+            orders[idx].status = newStatus;
+            StoreDB.set(KEYS.ORDERS, orders);
+            showToast(`Order ${orderId} marked as ${newStatus}.`, 'success');
+            renderApp();
+        }
+
+        function openAdminOrderDetail(orderId) {
+            const orders = StoreDB.get(KEYS.ORDERS, []);
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('orderDetailModalHeader').textContent = `Order ${order.id} — ${order.status}`;
+            document.getElementById('orderDetailModalBody').innerHTML = `
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 h-100" style="background: var(--bg-elevated);">
+                            <div class="small fw-bold mb-1" style="color: var(--text-muted);">Customer Details</div>
+                            <div class="fw-bold">${order.customerName}</div>
+                            <div class="small">${order.customerEmail}</div>
+                            <div class="small">${order.customerPhone}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 h-100" style="background: var(--bg-elevated);">
+                            <div class="small fw-bold mb-1" style="color: var(--text-muted);">Delivery Address</div>
+                            <div class="small">${order.deliveryAddress}</div>
+                            <div class="small mt-1" style="color: var(--text-muted);">Ordered: ${order.createdAt}</div>
+                        </div>
+                    </div>
+                </div>
+                <h6 class="fw-bold mb-2">Ordered Items</h6>
+                ${order.items.map(i => `
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="${i.image}" alt="${i.title}" onerror="handleImgError(this, '${i.title}', 'Item')" class="rounded-2 object-fit-cover" style="width: 40px; height: 40px;">
+                            <span class="small fw-semibold">${i.title} (×${i.quantity})</span>
+                        </div>
+                        <span class="fw-bold small">Rs. ${(i.price * i.quantity).toLocaleString()}</span>
+                    </div>
+                `).join('')}
+                <div class="d-flex justify-content-between align-items-center pt-3">
+                    <span class="fw-bold">Grand Total</span>
+                    <span class="fw-bold fs-4" style="color: var(--accent-warm);">Rs. ${Number(order.totalAmount).toLocaleString()}</span>
+                </div>
+            `;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('adminOrderDetailModal')).show();
+        }
+
+        function markAllNotificationsRead() {
+            const notifs = StoreDB.get(KEYS.NOTIFICATIONS, []).map(n => ({ ...n, read: true }));
+            StoreDB.set(KEYS.NOTIFICATIONS, notifs);
+            updateHeaderCounters();
+            showToast('All notifications marked as read.', 'info');
+            renderApp();
+        }
+
+        function confirmResetDemoData() {
+            StoreDB.init(true);
+            AppState.selectedCategory = 'All';
+            AppState.searchQuery = '';
+            AppState.visibleCount = 16;
+            const input = document.getElementById('globalSearchInput');
+            if (input) input.value = '';
+            updateHeaderCounters();
+            showToast('100 distinct products & default categories restored!', 'success');
+            renderApp();
+        }
+
+        /* ==========================================================================
+           9. MASTER RENDER DISPATCHER & BOOTSTRAP
+           ========================================================================== */
+        function renderApp() {
+            const viewport = document.getElementById('appViewport');
+            if (!viewport) return;
+
+            updateHeaderCounters();
+
+            switch (AppState.route) {
+                case 'home':
+                    viewport.innerHTML = renderHomeView();
+                    break;
+                case 'store':
+                    viewport.innerHTML = renderStoreView();
+                    break;
+                case 'cart':
+                    viewport.innerHTML = renderCartView();
+                    break;
+                case 'checkout':
+                    viewport.innerHTML = renderCheckoutView();
+                    break;
+                case 'my-orders':
+                    viewport.innerHTML = renderMyOrdersView();
+                    break;
+                case 'login':
+                    viewport.innerHTML = renderLoginView();
+                    break;
+                case 'signup':
+                    viewport.innerHTML = renderSignupView();
+                    break;
+                case 'admin-dashboard':
+                    viewport.innerHTML = renderAdminDashboardView();
+                    break;
+                default:
+                    AppState.route = 'home';
+                    viewport.innerHTML = renderHomeView();
+            }
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            if (hash !== AppState.route) {
+                navigateTo(hash);
+            }
+        });
+
+        window.onload = function () {
+            // 1. Initialize LocalStorage with 100 distinct real-photo products
+            StoreDB.init(false);
+
+            // 2. Restore saved Dark/Light Theme
+            const savedTheme = StoreDB.get(KEYS.THEME, 'light');
+            applyTheme(savedTheme);
+
+            // 3. Resolve initial route from URL hash
+            const initialHash = window.location.hash.replace('#', '');
+            const validRoutes = ['home', 'store', 'cart', 'checkout', 'my-orders', 'login', 'signup', 'admin-dashboard'];
+            if (validRoutes.includes(initialHash)) {
+                navigateTo(initialHash);
+            } else {
+                renderApp();
+            }
+        };
+    </script>
+</body>
+</html>
